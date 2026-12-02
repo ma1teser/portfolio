@@ -2273,3 +2273,7 @@ body::before, .hero-flower, .folder-flower, .nc-arrow, .nc-arrow svg { will-chan
 .page-workspace .folder[id] { scroll-margin-top: calc(var(--header-h, 68px) + 1.5rem); }
 /* buttons sit exactly where the About tags do: same gap under the title as .at-tags (1em of the tag text size) */
 .hero-title--serif ~ .ws-sub { padding-top: clamp(.62rem, calc(var(--t) * .15), .9rem); }
+@media (max-width: 640px) { .ws-jump a { min-width: 0; } } /* phones: same snug pills as the About tags */
+/* the top flower never runs up under the menu bar: its top edge stays at least 1rem below the top of the hero */
+.hero-flower { top: max(32%, calc(var(--size) / 2 + 1rem)); }
+@media (max-width: 900px) { .hero-flower { top: max(26%, calc(var(--size) / 2 + 1rem)); } }
