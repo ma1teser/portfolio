@@ -2258,3 +2258,18 @@ body::before, .hero-flower, .folder-flower, .nc-arrow, .nc-arrow svg { will-chan
   .hero-notes .hn-pop { font-size: max(.6rem, calc(var(--hnw) * .075)); }
   .hero-notes .hn-main { font-size: max(.75rem, calc(var(--hnw) * .105)); }
 }
+
+/* Workspace: buttons under the subtitle that jump to each folder (same pills as the About tags) */
+.ws-sub { flex-direction: column; align-items: flex-start; gap: .9em; }
+.ws-sub-text { margin: 0; }
+.ws-jump { display: flex; flex-wrap: wrap; gap: .4em .45em; font-size: clamp(.62rem, calc(var(--t) * .15), .9rem); }
+.ws-jump a {
+  min-width: 7.2em; padding: .32em 1em; text-align: center; line-height: 1;
+  border: 1px solid rgba(0, 0, 0, .55); border-radius: 999px;
+  color: #444; background: rgba(255, 255, 255, .7); text-decoration: none;
+  transition: background .2s, color .2s, border-color .2s;
+}
+.ws-jump a:hover, .ws-jump a:focus-visible { background: var(--rose); border-color: var(--sakura); color: var(--choc); outline: none; }
+.page-workspace .folder[id] { scroll-margin-top: calc(var(--header-h, 68px) + 1.5rem); }
+/* buttons sit exactly where the About tags do: same gap under the title as .at-tags (1em of the tag text size) */
+.hero-title--serif ~ .ws-sub { padding-top: clamp(.62rem, calc(var(--t) * .15), .9rem); }

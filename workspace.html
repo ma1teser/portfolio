@@ -63,19 +63,45 @@
               <span class="h-name" aria-hidden="true">the</span>
               <span class="h-port" aria-hidden="true"><span class="pf">Workspace</span></span>
             </h1>
-            <p class="at-tags ws-sub">an archive of my studies, projects, designs, artwork &amp; more.</p>
+            <div class="at-tags ws-sub">
+              <nav class="ws-jump" aria-label="Jump to a section"><a href="#work">Logos</a><a href="#posters">Posters</a><a href="#illustrations">Illustrations</a><a href="#social-media">Social media</a></nav>
+              <p class="ws-sub-text">an archive of my studies, projects, designs, artwork &amp; more.</p>
+            </div>
           </div>
 
           <!-- invisible copy of the home page's paper so the title lands in the same spot as on home -->
-          <div class="notecard-wrap at-ghost" aria-hidden="true">
+          <div class="notecard-wrap at-ghost">
             <div class="notecard">
-              <p class="nc-lead">&nbsp;</p>
-              <p class="nc-rotator"><span class="nc-word">&nbsp;</span></p>
-              <span class="nc-arrow"></span>
+              <p class="nc-lead" aria-hidden="true">&nbsp;</p>
+              <p class="nc-rotator" aria-hidden="true"><span class="nc-word">&nbsp;</span></p>
+              <!-- the arrow stays visible (same spot as home): click to scroll down to the work -->
+              <a class="nc-arrow" href="#work" aria-label="Scroll down to my work">
+                <svg viewBox="0 0 24 48" aria-hidden="true">
+                  <path d="M12 3 V43" />
+                  <path d="M4.5 35.5 L12 43 L19.5 35.5" />
+                </svg>
+              </a>
             </div>
           </div>
         </div>
 
+        <div class="hero-aside" aria-hidden="true">
+          <!-- faint six-petal flower, slowly spinning behind the title (same as home and About) -->
+          <svg class="hero-flower" viewBox="-100 -100 200 200">
+            <defs>
+              <path id="petal" d="M-10 2 C-16 -26 -33 -50 -32 -66 A26 26 0 0 1 20 -78 C26 -60 17 -30 12 2 Z" />
+            </defs>
+            <g fill="currentColor">
+              <use href="#petal" />
+              <use href="#petal" transform="rotate(60)" />
+              <use href="#petal" transform="rotate(120)" />
+              <use href="#petal" transform="rotate(180)" />
+              <use href="#petal" transform="rotate(240)" />
+              <use href="#petal" transform="rotate(300)" />
+              <circle r="24" />
+            </g>
+          </svg>
+        </div>
       </div>
     </section>
 
@@ -84,7 +110,7 @@
       <div class="cabinet">
 
         <!-- ===== Logos ===== -->
-        <article class="folder folder--paper is-open is-settled" data-align="left">
+        <article class="folder folder--paper is-open is-settled" id="work" data-align="left">
           <div class="folder-tab-row"><div class="folder-tab"><span class="tab-name">Logos</span></div></div>
           <div class="folder-body"><div class="folder-reveal"><div class="folder-reveal-inner">
             <ul class="wk-grid wk-grid--logos">
@@ -97,7 +123,7 @@
         </article>
 
         <!-- ===== Posters ===== -->
-        <article class="folder folder--kraft is-open is-settled" data-align="left">
+        <article class="folder folder--kraft is-open is-settled" id="posters" data-align="left">
           <div class="folder-tab-row"><div class="folder-tab"><span class="tab-name">Posters</span></div></div>
           <div class="folder-body"><div class="folder-reveal"><div class="folder-reveal-inner">
             <ul class="wk-grid wk-grid--posters">
@@ -124,7 +150,7 @@
         </article>
 
         <!-- ===== Social media marketing ===== -->
-        <article class="folder folder--rose is-open is-settled" data-align="left">
+        <article class="folder folder--rose is-open is-settled" id="social-media" data-align="left">
           <div class="folder-tab-row"><div class="folder-tab"><span class="tab-name">Social media</span></div></div>
           <div class="folder-body"><div class="folder-reveal"><div class="folder-reveal-inner">
             <ul class="wk-grid wk-grid--wide">
@@ -135,7 +161,7 @@
         </article>
 
         <!-- ===== Illustrations ===== -->
-        <article class="folder folder--paper is-open is-settled" data-align="left">
+        <article class="folder folder--paper is-open is-settled" id="illustrations" data-align="left">
           <div class="folder-tab-row"><div class="folder-tab"><span class="tab-name">Illustrations</span></div></div>
           <div class="folder-body"><div class="folder-reveal"><div class="folder-reveal-inner">
             <ul class="wk-grid wk-grid--illos">
