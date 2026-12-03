@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300..900;1,300..900&amp;family=Playfair+Display:ital,wght@0,400..900;1,400..900&amp;display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="css/styles.css?v=20261201" />
+  <link rel="stylesheet" href="css/styles.css?v=20261203" />
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -51,6 +51,9 @@
       </linearGradient>
       <linearGradient id="g-wire-aloe" x1="0" y1="0" x2="1" y2="0">
         <stop offset="0" stop-color="#5E3F27" /><stop offset=".5" stop-color="#B98E73" /><stop offset="1" stop-color="#4E3420" />
+      </linearGradient>
+      <linearGradient id="g-wire-psa" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#2A7A43" /><stop offset=".5" stop-color="#BFE3A0" /><stop offset="1" stop-color="#256B3B" />
       </linearGradient>
       <linearGradient id="g-wire-tea" x1="0" y1="0" x2="1" y2="0">
         <stop offset="0" stop-color="#93694F" /><stop offset=".5" stop-color="#EBD3C4" /><stop offset="1" stop-color="#86604A" />
@@ -218,6 +221,33 @@
               <div class="folder-reveal-inner">
                 <ul class="cases">
 
+                  <!-- ===== UW PSA ===== -->
+                  <li class="case-item">
+                    <a class="casestudy" href="psa.html" aria-label="Open the UW PSA case study">
+                      <span class="cs-stage">
+                        <!-- banner peeking out from behind the folder -->
+                        <span class="cs-photo-back"><img src="assets/psa-2.jpg" alt="UW PSA banner: the PSA logo on green, social media and event marketing case study" width="833" height="2000" decoding="async" loading="lazy" /></span>
+                        <span class="cs-sheet cs-sheet--1"></span>
+                        <span class="cs-sheet cs-sheet--2"></span>
+                        <span class="cs-strip"></span>
+                        <span class="cs-folder">
+                          <span class="cs-tab"><span>proj 01</span></span>
+                          <span class="cs-title">
+                            <span class="cs-name">UW PSA</span>
+                          </span>
+                          <span class="cs-year">JAN 2024 &ndash; APR 2026</span>
+                          <span class="cs-desc">Social media and event marketing for UWaterloo&rsquo;s Pakistani Students&rsquo; Association.</span>
+                        </span>
+                        <!-- polaroid: the PSA logo -->
+                        <span class="cs-polaroid">
+                          <img class="cs-logo" src="assets/psa/psa-logo.png" alt="UWaterloo PSA logo: a green crescent and star" width="1080" height="1080" decoding="async" loading="lazy" />
+                          <span class="cs-pcap">logo not designed by me</span>
+                          <svg class="cs-pclip cs-pclip--back" style="--wire: url(#g-wire-psa)" aria-hidden="true"><use href="#i-pclip" /></svg><svg class="cs-pclip" style="--wire: url(#g-wire-psa)" aria-hidden="true"><use href="#i-pclip-front" /></svg>
+                        </span>
+                      </span>
+                    </a>
+                  </li>
+
                   <!-- ===== GraceFully ===== -->
                   <li class="case-item">
                     <a class="casestudy" href="gracefully.html" aria-label="Open the GraceFully case study">
@@ -227,7 +257,7 @@
                         <span class="cs-sheet cs-sheet--2"></span>
                         <span class="cs-strip"></span>
                         <span class="cs-folder">
-                          <span class="cs-tab"><span>proj 01</span></span>
+                          <span class="cs-tab"><span>proj 02</span></span>
                           <span class="cs-title">
                             <span class="cs-name">GraceFully</span>
                           </span>
@@ -252,7 +282,7 @@
                         <span class="cs-sheet cs-sheet--2"></span>
                         <span class="cs-strip"></span>
                         <span class="cs-folder">
-                          <span class="cs-tab"><span>proj 02</span></span>
+                          <span class="cs-tab"><span>proj 03</span></span>
                           <span class="cs-title">
                             <span class="cs-name">Stratford Cinemas</span>
                           </span>
@@ -266,29 +296,6 @@
                         </span>
                       </span>
                     </a>
-                  </li>
-
-                  <!-- ===== Project Three: coming soon (not clickable yet; the café placeholder page is project-three.html) ===== -->
-                  <li class="case-item">
-                    <div class="casestudy casestudy--soon" aria-label="Project three: coming soon">
-                      <span class="cs-stage">
-                        <span class="cs-photo-back"><span class="ph"></span></span>
-                        <span class="cs-sheet cs-sheet--1"></span>
-                        <span class="cs-sheet cs-sheet--2"></span>
-                        <span class="cs-strip"></span>
-                        <span class="cs-folder">
-                          <span class="cs-tab"><span>proj 03</span></span>
-                          <span class="cs-title">
-                            <span class="cs-name">Coming soon</span>
-                          </span>
-                          <span class="cs-desc">On its way&hellip;</span>
-                        </span>
-                        <span class="cs-polaroid">
-                          <span class="ph"></span>
-                          <svg class="cs-pclip cs-pclip--back" style="--wire: url(#g-wire-tea)" aria-hidden="true"><use href="#i-pclip" /></svg><svg class="cs-pclip" style="--wire: url(#g-wire-tea)" aria-hidden="true"><use href="#i-pclip-front" /></svg>
-                        </span>
-                      </span>
-                    </div>
                   </li>
 
                 </ul>
@@ -315,6 +322,6 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=20261201"></script>
+  <script src="js/main.js?v=20261203"></script>
 </body>
 </html>

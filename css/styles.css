@@ -2277,3 +2277,66 @@ body::before, .hero-flower, .folder-flower, .nc-arrow, .nc-arrow svg { will-chan
 /* the top flower never runs up under the menu bar: its top edge stays at least 1rem below the top of the hero */
 .hero-flower { top: max(32%, calc(var(--size) / 2 + 1rem)); }
 @media (max-width: 900px) { .hero-flower { top: max(26%, calc(var(--size) / 2 + 1rem)); } }
+
+/* ---------- UW PSA page: the GraceFully case study layout in PSA greens ---------- */
+.folder--psa { --folder: #1E4D31; --folder-ink: #F3F7F1; --folder-muted: #BCD2C1; --gf-red: #3E9B55; --gf-card: #275E3E; --psa-lime: #A8D86E; }
+.psa .gf-meta dt, .psa .gf-label { color: var(--psa-lime); }
+.psa .gf-problem { background: #2F7A46; }
+.psa .gf-problem .gf-label { color: #DDF0CF; }
+.psa-wordmark { display: inline-flex; align-items: center; gap: .14em; margin-top: .08em; font: 700 1.05em/1 "Poppins", var(--font); letter-spacing: -.01em; color: #2A7A43; }
+.psa-wordmark img { width: auto; height: 1.2em; mix-blend-mode: multiply; }
+.psa-logo-disc { display: grid; place-items: center; width: min(14rem, 52%); aspect-ratio: 1; border-radius: 50%; background: #F6F3E8; }
+.psa-logo-disc img { width: 86%; height: auto; mix-blend-mode: multiply; }
+/* hero phone: the feed scrolls slowly, three posts to a row */
+.psa-phone { background: #fff; }
+.psa-phone { position: absolute; }
+.psa-feed { display: flex; flex-direction: column; gap: 3px; animation: psa-feed 28s linear infinite; }
+.psa-feed img { display: block; width: 100%; height: auto; }
+@keyframes psa-feed { to { translate: 0 calc(-50% - 1.5px); } } /* half way = the second copy lines up where the first started */
+.psa-ig-bar { position: absolute; z-index: 1; inset: 0 0 auto; padding: 1.1em 0 .6em; text-align: center; font: 600 .78rem/1 var(--font); color: #1d1d1f; background: rgba(255, 255, 255, .94); }
+@media (prefers-reduced-motion: reduce) { .psa-feed { animation: none; } }
+/* highlights: big numbers */
+.psa-stats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(.75rem, 2vw, 1.25rem); }
+.psa-stats li { display: grid; align-content: start; gap: .45rem; padding: 1.25rem 1.1rem; border-radius: 10px; background: var(--gf-card); }
+.psa-stats b { font-size: clamp(1.7rem, 3.2vw, 2.4rem); font-weight: 700; line-height: 1; color: var(--psa-lime); }
+.psa-stats span { font-size: .82rem; line-height: 1.45; color: var(--folder-muted); }
+/* brand mood pills */
+.psa-mood { list-style: none; margin: 0 0 1.25rem; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+.psa-mood li { padding: .4rem 1rem; border-radius: 999px; font-size: .82rem; font-weight: 600; color: #173D27; background: var(--psa-lime); }
+.psa-mood li:nth-child(2) { background: #F6C94A; }
+.psa-mood li:nth-child(3) { background: #F3F7F1; }
+.psa-mood li:nth-child(4) { background: #8FD0B0; }
+/* featured events: the three posts as one wide image, then what it was and how it did */
+.psa-event + .psa-event { margin-top: clamp(2.5rem, 5vw, 3.5rem); }
+.gf-shot.psa-shot { aspect-ratio: 1402 / 621; }
+.psa-event-info { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1rem clamp(1.5rem, 4vw, 3rem); align-items: start; margin-top: 1.1rem; font-size: .9rem; line-height: 1.65; color: var(--folder-muted); }
+.psa-event-info p { margin: 0; max-width: 40rem; }
+.psa-event-info h3 { font-size: 1.15rem !important; }
+.psa-event-info .psa-when { margin: 0 0 .55rem; font-size: .7rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--psa-lime); }
+.psa-nums { list-style: none; margin: 0; padding: 0; display: flex; gap: .6rem; }
+.psa-nums li { display: grid; justify-items: center; min-width: 5.2rem; padding: .7rem .8rem; border-radius: 10px; background: var(--gf-card); }
+.psa-nums b { font-size: 1.35rem; font-weight: 700; line-height: 1.1; color: #fff; }
+.psa-nums span { font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; color: var(--folder-muted); }
+/* reels: three phones (placeholders until the videos are in) */
+.psa-reels { max-width: 40rem; }
+.psa-reel { margin: 0; }
+.psa-reel .gf-phone { aspect-ratio: 9 / 16; }
+.psa-reel-ph { display: grid; place-items: center; background: #2C6645; color: var(--folder-muted); font-size: .8rem; text-align: center; padding: 1rem; }
+.psa-reel video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.psa-reel figcaption { margin-top: .7rem; text-align: center; font-size: .78rem; color: var(--folder-muted); }
+.psa-reel figcaption b { color: #fff; }
+.psa-reel figcaption a { color: var(--psa-lime); }
+.psa-link:hover { background: var(--psa-lime); color: #173D27; }
+@media (max-width: 900px) { .psa-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 760px) {
+  .psa-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .psa-event-info { grid-template-columns: minmax(0, 1fr); }
+  .psa-reels { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; }
+  .psa-reel figcaption { font-size: .65rem; }
+}
+/* home: small credit in the white strip under the PSA logo polaroid */
+.cs-pcap { position: absolute; left: 0; right: 0; bottom: .62em; text-align: center; font: italic 400 .48em/1.1 "Playfair Display", serif; color: #8C7B70; }
+/* GraceFully phone: no spin, a smooth rise-and-fade like the Stratford laptops */
+.case-phone:not(.case-laptop) { animation: phone-rise 1.4s var(--ease-glide, ease) backwards .45s; }
+@keyframes phone-rise { 0% { opacity: 0; translate: 40px calc(var(--phone-y) + 60px); } 40% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .case-phone:not(.case-laptop) { animation: none; } }
