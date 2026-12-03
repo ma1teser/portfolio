@@ -2340,3 +2340,36 @@ body::before, .hero-flower, .folder-flower, .nc-arrow, .nc-arrow svg { will-chan
 .case-phone:not(.case-laptop) { animation: phone-rise 1.4s var(--ease-glide, ease) backwards .45s; }
 @keyframes phone-rise { 0% { opacity: 0; translate: 40px calc(var(--phone-y) + 60px); } 40% { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .case-phone:not(.case-laptop) { animation: none; } }
+
+/* PSA hero phone: the Instagram profile (dark mode) with my event posts; the page scrolls slowly down and back */
+.psa-phone .ig { container-type: size; position: relative; width: 100%; height: 100%; overflow: hidden; background: #0C1014; color: #F5F5F5; font-family: -apple-system, "Segoe UI", Roboto, var(--font); }
+.ig-top { position: absolute; z-index: 2; inset: 0 0 auto; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 4cqw; padding: 9cqw 5cqw 3cqw; background: #0C1014; }
+.ig-top b { font-size: 6.4cqw; font-weight: 700; }
+.ig-top svg { width: 6.5cqw; height: 6.5cqw; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.ig-top svg:last-child { fill: currentColor; stroke: none; }
+.ig-scroll { padding-top: 21cqw; animation: ig-scroll 16s ease-in-out infinite alternate; }
+@keyframes ig-scroll { 0%, 15% { translate: 0 0; } 85%, 100% { translate: 0 calc(-100% + 100cqh); } }
+@media (prefers-reduced-motion: reduce) { .ig-scroll { animation: none; } }
+.ig-profile { display: grid; grid-template-columns: 24cqw 1fr; gap: 5cqw; align-items: center; padding: 1cqw 5cqw 0; }
+.ig-pic { display: grid; place-items: center; aspect-ratio: 1; border-radius: 50%; background: #fff; overflow: hidden; }
+.ig-pic img { width: 92%; height: auto; }
+.ig-name { display: block; margin-bottom: 1.6cqw; font-size: 4.6cqw; font-weight: 600; }
+.ig-counts { list-style: none; margin: 0; padding: 0; display: flex; justify-content: space-between; gap: 2cqw; }
+.ig-counts li { display: grid; font-size: 3.6cqw; line-height: 1.2; }
+.ig-counts b { font-size: 4.6cqw; font-weight: 600; }
+.ig-bio { display: grid; gap: .6cqw; padding: 3.5cqw 5cqw 0; font-size: 3.6cqw; line-height: 1.3; }
+.ig-cat { color: #A8A8A8; }
+.ig-link { color: #8FA8FF; }
+.ig-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 2cqw; padding: 4cqw 5cqw 0; }
+.ig-btns span { padding: 2.4cqw 0; border-radius: 2.4cqw; background: #262A30; text-align: center; font-size: 3.8cqw; font-weight: 600; }
+.ig-btns .ig-follow { background: #4A5DF9; }
+.ig-tabs { display: grid; grid-template-columns: repeat(4, 1fr); justify-items: center; padding: 4cqw 0 2.4cqw; margin-top: 2cqw; }
+.ig-tabs svg { width: 6.5cqw; height: 6.5cqw; fill: currentColor; opacity: .7; }
+.ig-tabs svg.is-on { opacity: 1; }
+.ig-tabs .ig-line { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.ig-tabs svg.is-on { position: relative; }
+.ig-tabs { background: linear-gradient(#F5F5F5, #F5F5F5) no-repeat 3.1% 100% / 20% 1.5px; }
+.ig-grid { display: grid; gap: .5cqw; }
+.ig-grid img { display: block; width: 100%; height: auto; }
+.ig-flag { width: 4.6cqw; height: auto; vertical-align: -.12em; border-radius: .5cqw; }
+.ig-chain { width: 4.2cqw; height: 4.2cqw; vertical-align: -.2em; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
