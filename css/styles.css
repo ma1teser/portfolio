@@ -2373,3 +2373,10 @@ body::before, .hero-flower, .folder-flower, .nc-arrow, .nc-arrow svg { will-chan
 .ig-grid img { display: block; width: 100%; height: auto; }
 .ig-flag { width: 4.6cqw; height: auto; vertical-align: -.12em; border-radius: .5cqw; }
 .ig-chain { width: 4.2cqw; height: 4.2cqw; vertical-align: -.2em; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+/* GraceFully: logo + brand in use, four small squares in one row (two by two on phones) */
+.gf-grid.gf-grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 46rem; }
+@media (max-width: 760px) { .gf-grid.gf-grid--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* hero phones (GraceFully + PSA) a size smaller */
+.case-phone:not(.case-laptop) { width: clamp(9.5rem, 15vw, 13.5rem); }
+@media (max-width: 760px) { .case-phone:not(.case-laptop) { width: 6.5rem; } }
+.gf-grid--4 .gf-shot { aspect-ratio: 1; } /* square pictures shown whole */
