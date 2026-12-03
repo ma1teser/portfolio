@@ -2380,3 +2380,6 @@ body::before, .hero-flower, .folder-flower, .nc-arrow, .nc-arrow svg { will-chan
 .case-phone:not(.case-laptop) { width: clamp(9.5rem, 15vw, 13.5rem); }
 @media (max-width: 760px) { .case-phone:not(.case-laptop) { width: 6.5rem; } }
 .gf-grid--4 .gf-shot { aspect-ratio: 1; } /* square pictures shown whole */
+/* no zoom on hover: images stay still (click still opens them full size) */
+.gf-zoom img, .gf-zoom:hover img { scale: none; transition: none; }
+.case-phone:hover { transform: perspective(1400px) rotateY(-6deg) rotateZ(-1deg); }
