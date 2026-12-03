@@ -2383,3 +2383,22 @@ body::before, .hero-flower, .folder-flower, .nc-arrow, .nc-arrow svg { will-chan
 /* no zoom on hover: images stay still (click still opens them full size) */
 .gf-zoom img, .gf-zoom:hover img { scale: none; transition: none; }
 .case-phone:hover { transform: perspective(1400px) rotateY(-6deg) rotateZ(-1deg); }
+/* About: key skills = the three groups from the resume, side by side */
+.am-skills { grid-template-columns: minmax(8rem, 13rem) repeat(3, minmax(0, 1fr)); }
+.am-skills .am-label { grid-row: auto; }
+.am-skill ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .3rem; font-size: .84rem; line-height: 1.5; }
+@media (max-width: 760px) { .am-skills { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 480px) { .am-skills { grid-template-columns: 1fr; } }
+/* software basket: icons a bit smaller and spaced out so none of them overlap */
+.bk-app { width: 11%; }
+.bk-app span { font-size: 4.2cqw; }
+.bk-app { width: 11.5%; } /* icon size, with the wider spread above so they stay apart */
+.bk-app span { font-size: 4.3cqw; }
+/* Workspace: prints sit straight, and tilt (and lift a little) when you hover */
+.wk-card { rotate: 0deg; }
+.wk-card:hover, .wk-card:focus-visible { rotate: var(--r, 0deg); translate: 0 -4px; }
+/* case study phones (GraceFully + PSA): start straight, tilt on hover (like the Workspace prints) */
+.case-phone:not(.case-laptop) { transform: perspective(1400px) rotateY(0deg) rotateZ(0deg); }
+.case-phone:not(.case-laptop):hover { transform: perspective(1400px) rotateY(8deg) rotateZ(2deg); }
+/* Workspace: the Guinea Pig Sanctuary posters show whole, in a slightly longer frame (their own shape) */
+.wk-grid--posters .wk--whole .wk-card img { aspect-ratio: 1414 / 2000; object-fit: cover; object-position: 50% 50%; }
