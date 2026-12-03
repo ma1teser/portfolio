@@ -1109,9 +1109,9 @@ html.modal-open { overflow: hidden; }
 }
 .case-item:nth-child(2) .cs-stage, .case-item:nth-child(3) .cs-stage { transform: rotate(1.1deg); }
 /* each folder a slightly different shade of manila */
-.case-item { --manila: #E8D2C8; }                  /* hint of rose (GraceFully) */
-.case-item:nth-child(2) { --manila: #E4D5C0; }     /* classic manila (Stratford) */
-.case-item:nth-child(3) { --manila: #D9C6AC; }     /* deeper kraft */
+.case-item { --manila: #ECE1D0; }                  /* pale cream manila (first folder: PSA) */
+.case-item:nth-child(2) { --manila: #E4D5C0; }     /* classic manila (GraceFully) */
+.case-item:nth-child(3) { --manila: #D9C6AC; }     /* deeper kraft (Stratford) */
 .case-item:nth-child(4) { --manila: #ECE1D0; }     /* pale cream */
 .casestudy:hover .cs-stage, .casestudy:focus-visible .cs-stage { transform: rotate(0) translateY(-6px); }
 .casestudy:focus-visible { outline: 2px solid var(--rose); outline-offset: 6px; border-radius: 6px; }
