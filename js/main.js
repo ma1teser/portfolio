@@ -273,6 +273,29 @@
     }
   }
 
+  /* 4b1. Case study phones (GraceFully, PSA): sit a set distance after the title and tags, at any window size.
+     The title's size depends on the window's width and height, so it's measured instead of guessed. */
+  const casePhone = document.querySelector(".case-phone:not(.case-laptop)");
+  if (casePhone) {
+    const PHONE_GAP = 90; // px between the end of the title and the phone
+    const placePhone = () => {
+      casePhone.style.left = ""; casePhone.style.right = "";
+      if (!matchMedia("(min-width: 901px)").matches) return;
+      const parts = [...document.querySelectorAll("#caseTitle .h-port > *, .case-tags li")];
+      if (!parts.length) return;
+      const textRight = Math.max(...parts.map((el) => el.getBoundingClientRect().right));
+      const box = casePhone.offsetParent.getBoundingClientRect();
+      const cw = document.documentElement.clientWidth;
+      const left = Math.min(textRight + PHONE_GAP, cw - 24 - casePhone.offsetWidth);
+      casePhone.style.left = left - box.left + "px";
+      casePhone.style.right = "auto";
+    };
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => requestAnimationFrame(placePhone));
+    setTimeout(placePhone, 1800); // again once fonts and the load-in animation have settled
+    let phoneTimer;
+    window.addEventListener("resize", () => { clearTimeout(phoneTimer); phoneTimer = setTimeout(placePhone, 120); });
+  }
+
   /* 4b2a. About hero sticky notes: each tag's data-note becomes a note on the board beside the title.
      Hovering (or tabbing to) a tag sticks its note on; they stay, so the board fills up as you explore. */
   const notesBoard = document.getElementById("heroNotes");
