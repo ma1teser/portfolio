@@ -2402,3 +2402,8 @@ body::before, .hero-flower, .folder-flower, .nc-arrow, .nc-arrow svg { will-chan
 .case-phone:not(.case-laptop):hover { transform: perspective(1400px) rotateY(8deg) rotateZ(2deg); }
 /* Workspace: the Guinea Pig Sanctuary posters show whole, in a slightly longer frame (their own shape) */
 .wk-grid--posters .wk--whole .wk-card img { aspect-ratio: 1414 / 2000; object-fit: cover; object-position: 50% 50%; }
+/* case studies: photos sit straight and tilt (and lift a little) on hover, like the Workspace prints */
+.page-case .folder :is(.gf-shot, .gf-phone, .sc-shot, .sc-page-img, .sc-tile) { rotate: 0deg; transition: rotate .35s var(--ease, ease), translate .35s var(--ease, ease); }
+.page-case .folder :is(.gf-shot, .gf-phone, .sc-shot, .sc-page-img, .sc-tile):hover { rotate: -1.2deg; translate: 0 -4px; }
+.page-case .folder :is(.gf-shot, .gf-phone, .sc-shot, .sc-page-img, .sc-tile):nth-child(even):hover { rotate: 1deg; }
+@media (prefers-reduced-motion: reduce) { .page-case .folder :is(.gf-shot, .gf-phone, .sc-shot, .sc-page-img, .sc-tile) { transition: none; } }
