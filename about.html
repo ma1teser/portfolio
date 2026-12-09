@@ -13,9 +13,9 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300..900;1,300..900&amp;family=Playfair+Display:ital,wght@0,400..900;1,400..900&amp;family=Anton&amp;display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300..700&amp;family=Montserrat:ital,wght@0,300..900;1,300..900&amp;family=Playfair+Display:ital,wght@0,400..900;1,400..900&amp;family=Anton&amp;display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="css/styles.css?v=20261204" />
+  <link rel="stylesheet" href="css/styles.css?v=20261216" />
 </head>
 <body class="page-about">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -125,7 +125,7 @@
           <div class="at-wrap">
             <h1 class="hero-title hero-title--serif" id="aboutTitle" aria-label="who’s Maleeha?">
               <span class="h-name" aria-hidden="true">who’s</span>
-              <span class="h-port" aria-hidden="true"><span class="pf">Maleeha?</span></span>
+              <span class="h-port" aria-hidden="true"><span class="pf pf-stitch"><img class="stitch stitch--maleeha" src="assets/titles/maleeha.svg?v=2" alt="" width="160" height="37" decoding="async" /></span></span>
             </h1>
             <ul class="at-tags" aria-label="A few things about me">
               <!-- hover (or tab to) a tag and its data-note sticks onto the notes beside the title — edit the notes freely -->
@@ -153,20 +153,7 @@
 
         <div class="hero-aside" aria-hidden="true">
           <!-- faint six-petal flower, slowly spinning behind the title (same as home) -->
-          <svg class="hero-flower" viewBox="-100 -100 200 200">
-            <defs>
-              <path id="petal" d="M-10 2 C-16 -26 -33 -50 -32 -66 A26 26 0 0 1 20 -78 C26 -60 17 -30 12 2 Z" />
-            </defs>
-            <g fill="currentColor">
-              <use href="#petal" />
-              <use href="#petal" transform="rotate(60)" />
-              <use href="#petal" transform="rotate(120)" />
-              <use href="#petal" transform="rotate(180)" />
-              <use href="#petal" transform="rotate(240)" />
-              <use href="#petal" transform="rotate(300)" />
-              <circle r="24" />
-            </g>
-          </svg>
+          <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><path id="petal" d="M-10 2 C-16 -26 -33 -50 -32 -66 A26 26 0 0 1 20 -78 C26 -60 17 -30 12 2 Z" /></defs></svg>
         </div>
       </div>
     </section>
@@ -186,6 +173,7 @@
                 <div class="am-top">
                   <div class="am-photo">
                     <svg class="am-pclip am-pclip--back" style="--wire: url(#g-wire-tea)" aria-hidden="true"><use href="#i-pclip" /></svg><svg class="am-pclip" style="--wire: url(#g-wire-tea)" aria-hidden="true"><use href="#i-pclip-front" /></svg>
+                    
                     <!-- photo of me -->
                     <img data-zoom="assets/about/me.jpg" class="am-me" src="assets/about/me-md.jpg" alt="Maleeha taking a mirror selfie with a small black digital camera" width="1400" height="1050" decoding="async" loading="lazy" />
                   </div>
@@ -217,7 +205,7 @@
                   <div>
                     <h3>Software</h3>
                     <!-- a woven basket of the apps I use; hover an icon to lift it out -->
-                    <div class="basket">
+                    <div class="basket"><div class="bk-fit">
                       <img class="bk-img" src="assets/basket.png" alt="" aria-hidden="true" decoding="async" loading="lazy" />
                       <ul class="bk-apps" aria-label="Software I use">
                         <li class="bk-app bk-ps" style="--x:30%;--y:33%;--r:-6deg" tabindex="0"><span>Ps</span><em>Photoshop</em></li>
@@ -228,7 +216,7 @@
                         <li class="bk-app bk-canva" style="--x:50%;--y:69%;--r:-3deg" tabindex="0"><img src="assets/canva-logo.png" alt="" decoding="async" loading="lazy" /><em>Canva</em></li>
                         <li class="bk-app bk-vs" style="--x:70%;--y:67%;--r:6deg" tabindex="0">
                           <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M73 6 L36 41 L16 25 L6 30 V70 L16 75 L36 59 L73 94 L94 85 V15 Z" fill="#0078D4" /><path d="M73 29 L46 50 L73 71 Z" fill="#fff" /><path d="M16 38 L29 50 L16 62 Z" fill="#fff" /></svg><em>VS Code</em></li>
-                      </ul>
+                      </ul></div>
                     </div>
                   </div>
                 </div>
@@ -277,6 +265,6 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=20261204"></script>
+  <script src="js/main.js?v=20261216"></script>
 </body>
 </html>

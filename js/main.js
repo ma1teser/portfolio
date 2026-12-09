@@ -171,6 +171,21 @@
       window.scrollTo({ top, behavior: reduceMotion ? "auto" : "smooth" });
     });
   }
+  // keep the arrow on screen when the page first loads: if it would sit below (or right at) the bottom
+  // edge of the window, lift it so it ends a little above the bottom
+  if (arrow && arrow.closest(".hero")) {
+    const liftArrow = () => {
+      arrow.style.translate = "";
+      const bottom = arrow.getBoundingClientRect().bottom + window.scrollY;
+      const want = window.innerHeight - Math.max(70, window.innerHeight * 0.14); // ends well above the bottom of the window
+      if (bottom > want) arrow.style.translate = `0 ${Math.round(want - bottom)}px`;
+    };
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => requestAnimationFrame(liftArrow));
+    window.addEventListener("load", liftArrow);
+    setTimeout(liftArrow, 700); // backup in case the frame callback is delayed
+    let liftTimer;
+    window.addEventListener("resize", () => { clearTimeout(liftTimer); liftTimer = setTimeout(liftArrow, 120); });
+  }
 
   /* 3. Folders — all open by default; tabs open/close each one -------- */
   // (.folder--static folders, like "About me", always stay open)
@@ -273,6 +288,22 @@
     }
   }
 
+  /* 4a3. About / Workspace: the tag buttons start right under the first letter of the big cursive word */
+  const heroTags = document.querySelector("body:not(.page-case) .hero .at-tags");
+  const heroWord = document.querySelector(".hero .hero-title--serif:not(.case-h) .pf");
+  if (heroTags && heroWord) {
+    const alignTags = () => {
+      heroTags.style.paddingLeft = "";
+      const dx = heroWord.getBoundingClientRect().left - heroTags.getBoundingClientRect().left;
+      heroTags.style.paddingLeft = Math.max(0, Math.round(dx)) + "px";
+    };
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(alignTags);
+    window.addEventListener("load", alignTags);
+    setTimeout(alignTags, 700);
+    let tagTimer;
+    window.addEventListener("resize", () => { clearTimeout(tagTimer); tagTimer = setTimeout(alignTags, 120); });
+  }
+
   /* 4b1. Case study phones (GraceFully, PSA): sit a set distance after the title and tags, at any window size.
      The title's size depends on the window's width and height, so it's measured instead of guessed. */
   const casePhone = document.querySelector(".case-phone:not(.case-laptop)");
@@ -286,7 +317,10 @@
       const textRight = Math.max(...parts.map((el) => el.getBoundingClientRect().right));
       const box = casePhone.offsetParent.getBoundingClientRect();
       const cw = document.documentElement.clientWidth;
-      const left = Math.min(textRight + PHONE_GAP, cw - 24 - casePhone.offsetWidth);
+      const w = casePhone.offsetWidth;
+      // data-place="center": sit in the middle of the empty space right of the title (PSA); otherwise PHONE_GAP after it
+      const want = casePhone.dataset.place === "center" ? textRight + Math.max(40, (cw - textRight - w) / 2) : textRight + PHONE_GAP;
+      const left = Math.min(want, cw - 24 - w);
       casePhone.style.left = left - box.left + "px";
       casePhone.style.right = "auto";
     };

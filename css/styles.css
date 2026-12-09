@@ -2407,3 +2407,282 @@ body::before, .hero-flower, .folder-flower, .nc-arrow, .nc-arrow svg { will-chan
 .page-case .folder :is(.gf-shot, .gf-phone, .sc-shot, .sc-page-img, .sc-tile):hover { rotate: -1.2deg; translate: 0 -4px; }
 .page-case .folder :is(.gf-shot, .gf-phone, .sc-shot, .sc-page-img, .sc-tile):nth-child(even):hover { rotate: 1deg; }
 @media (prefers-reduced-motion: reduce) { .page-case .folder :is(.gf-shot, .gf-phone, .sc-shot, .sc-page-img, .sc-tile) { transition: none; } }
+/* little black pencil after the changing line on the home notecard (follows each line as it swaps) */
+.nc-word--pencil::after { content: ""; display: inline-block; width: 1.05em; height: 1.05em; margin-left: .4em; vertical-align: -.15em; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20 L5 15.5 L16 4.5 a2.1 2.1 0 0 1 3 0 l.5 .5 a2.1 2.1 0 0 1 0 3 L8.5 19 Z'/%3E%3Cpath d='M14 6.5 L17.5 10'/%3E%3Cpath d='M5 15.5 L8.5 19'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat; }
+/* case studies: shorter scroll arrow, sitting lower toward the bottom of the screen (not touching it) */
+.page-case .hero .nc-arrow { height: clamp(2rem, 5vh, 3rem); position: relative; top: clamp(0px, calc(100vh - 820px), 1rem); } /* lower on taller screens; stays clear of the bottom on short ones */
+
+/* ===== dashed "pill" headings (inspo: hand-drawn dashed outline, soft rounded type) ===== */
+:root { --soft: "Manrope", var(--font); }
+
+/* About: Key skills / Soft skills / Software all share one soft heading with a dashed outline */
+.am-skills .am-label, .am-lists h3 {
+  display: inline-block; justify-self: start; align-self: start;
+  margin: 0; padding: .32em .7em .38em;
+  font: 600 clamp(1.45rem, 2.5vw, 2rem)/1.1 var(--soft); letter-spacing: -.015em; text-transform: none;
+  color: var(--choc);
+  border: 1.5px dashed rgba(68, 48, 37, .55); border-radius: 1.1em;
+}
+.am-skills { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 1.6rem; }
+.am-skills .am-label { grid-column: 1 / -1; grid-row: auto; }
+.am-skill h4 { font: 600 1rem/1.3 var(--soft); margin-bottom: .45rem; }
+.am-skill ul, .am-lists ul { font-family: var(--soft); font-weight: 400; font-size: .92rem; line-height: 1.65; gap: .1rem; }
+.am-lists { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.am-lists > div:first-child { grid-column: auto; }
+.am-lists > div:last-child { grid-column: span 2; }
+.am-lists > div > ul, .am-lists > div:first-child > ul { margin-top: 1.4rem; }
+.am-lists h3 + .basket { margin-top: 1.4rem; }
+@media (max-width: 760px) {
+  .am-skills, .am-lists { grid-template-columns: 1fr 1fr; }
+  .am-lists > div:last-child { grid-column: auto; }
+}
+@media (max-width: 480px) { .am-skills, .am-lists { grid-template-columns: 1fr; } }
+
+/* ===== a different paper on each page: home = lined (default above), about = dotted, workspace = grid ===== */
+.page-about::before {
+  background-image: radial-gradient(circle, rgba(36, 23, 16, .16) 1.1px, transparent 1.6px);
+  background-size: var(--ruled) var(--ruled);
+  background-position: calc(var(--ruled) / 2) calc(var(--ruled) / 2);
+  background-repeat: repeat;
+}
+.page-workspace::before {
+  background-image:
+    linear-gradient(90deg, rgba(36, 23, 16, .05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(36, 23, 16, .05) 1px, transparent 1px);
+  background-size: var(--ruled) var(--ruled), var(--ruled) var(--ruled);
+  background-repeat: repeat, repeat;
+}
+
+/* ===== case studies, simpler (inspo: dashed pill headings, plain columns, light text, no boxed cards) ===== */
+.page-case .folder { --pill-line: rgba(255, 255, 255, .5); }
+/* section headings: soft type in a dashed outline instead of big bold titles */
+.page-case .gf-sec h2, .page-case .sc-h {
+  display: inline-block; margin: 0 0 clamp(1.4rem, 3vw, 2rem); padding: .3em .7em .36em;
+  font: 600 clamp(1.4rem, 2.4vw, 1.9rem)/1.1 var(--soft); letter-spacing: -.015em; text-transform: none;
+  color: var(--folder-ink, #fff); border: 1.5px dashed var(--pill-line); border-radius: 1.1em;
+}
+/* the tiny uppercase kicker labels become small soft headings */
+.page-case :is(.gf-label, .sc-label, .gf-reveal-kicker, .sc-kicker) {
+  font: 600 1rem/1.2 var(--soft); letter-spacing: 0; text-transform: none; color: var(--folder-ink, #fff);
+}
+.page-case .gf-sub, .page-case .sc-sub { font-family: var(--soft) !important; font-weight: 600 !important; }
+.page-case .gf-sub::before { content: none; }
+
+/* overview: the text first, then project type / role / tools / timeline in a row of columns underneath */
+.page-case .gf-overview, .page-case .sc-synopsis { grid-template-columns: minmax(0, 1fr); }
+.page-case .gf-overview > p, .page-case .sc-synopsis > div { max-width: 46rem; }
+.page-case :is(.gf-meta, .sc-credits) {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem clamp(1.25rem, 3vw, 2.5rem);
+  margin-top: clamp(1rem, 2.5vw, 1.75rem); padding: 0; border: 0;
+}
+.page-case :is(.gf-meta, .sc-credits) dt {
+  display: inline-block; padding: .26em .65em .3em;
+  font: 600 1rem/1.15 var(--soft); letter-spacing: 0; text-transform: none; color: var(--folder-ink, #fff);
+  border: 1.5px dashed var(--pill-line); border-radius: 1em;
+}
+.page-case :is(.gf-meta, .sc-credits) dd { margin: .8rem 0 0 .2rem; font: 400 .9rem/1.6 var(--soft); color: var(--folder-muted); }
+
+/* problem statement: no coloured box, just the label and the question */
+.page-case .gf-problem { padding: 0; border-radius: 0; background: none; }
+.page-case .gf-problem .gf-label { display: inline-block; padding: .26em .65em .3em; border: 1.5px dashed var(--pill-line); border-radius: 1em; }
+.page-case .gf-problem-q, .page-case .sc-plot { margin-top: .9rem; font-family: var(--soft); font-weight: 500; color: var(--folder-ink, #fff); }
+
+/* cards and stat tiles become plain columns of text */
+.page-case .gf-cards li, .page-case .psa-stats li { padding: 0; border-radius: 0; background: none; }
+.page-case .gf-cards { row-gap: 2rem; }
+.page-case .gf-cards h3 { font-family: var(--soft); font-weight: 600; }
+.page-case :is(.gf-cards, .psa-stats, .gf-steps, .sc-twists, .gf-text, .gf-overview, .sc-synopsis) { font-family: var(--soft); }
+.page-case .sc-twists span { font: 600 .9rem/1.3 var(--soft); letter-spacing: 0; text-transform: none; }
+
+/* process steps: a plain 01, 02… instead of numbered circles */
+.page-case .gf-steps li::before {
+  content: counter(gf, decimal-leading-zero); width: auto; height: auto; border-radius: 0; background: none;
+  font: 600 1.5rem/1 var(--soft); color: var(--gf-red); align-self: start; padding-top: .1rem;
+}
+@media (max-width: 760px) {
+  .page-case :is(.gf-meta, .sc-credits) { grid-template-columns: 1fr 1fr; }
+}
+.page-case .gf-steps li { align-items: start; }
+.page-case .gf-steps li > :not(.gf-shot) { padding-top: .35rem; }
+.page-case .sc-problem { background: none; box-shadow: none; padding: 0; border-radius: 0; }
+.page-case .sc-problem .sc-label { display: inline-block; padding: .26em .65em .3em; border: 1.5px dashed var(--pill-line); border-radius: 1em; color: var(--folder-ink, #fff); }
+
+/* About: heading text lines up with the list text under it (the dashed outline sits out in the gutter) */
+.am-skills .am-label, .am-lists h3 { margin-left: calc(-.7em - 1.5px); }
+/* software basket: about as wide as the text columns so it doesn't hang out past them */
+.am-lists > div:last-child { grid-column: auto; }
+/* the basket takes its height from the Soft skills list beside it, so its bottom always lands level with "Adaptability" */
+.am-lists > div:last-child { display: flex; flex-direction: column; align-items: flex-start; }
+.am-lists .basket { flex: 1 0 0; min-height: 0; width: auto; height: auto; max-width: 100%; rotate: 0deg; margin-bottom: .3rem; }
+.am-lists .bk-img { object-fit: contain; }
+.am-lists h3 + .basket { margin-top: 1.4rem; } /* same gap under the heading as the Soft skills list */
+
+/* ===== one type scale for the whole site =====
+   Every bit of reading text snaps to one of five sizes (hero titles, wordmarks and the phone/laptop mockups keep their own).
+   !important because this is the last word on size: older rules above set dozens of one-off values. */
+:root {
+  --fs-xs: .75rem;                         /* captions, years, small meta */
+  --fs-sm: .85rem;                         /* buttons, tags, links, notes */
+  --fs-body: .95rem;                       /* paragraphs and lists */
+  --fs-h3: 1.15rem;                        /* sub-headings and small labels */
+  --fs-h2: clamp(1.4rem, 2.4vw, 1.9rem);   /* section headings */
+}
+:is(figcaption, .cs-year, .kicker, .entry-meta, .am-contact dt, .psa-when, .sc-hint, .sc-compare-tag, .wk-cap, .wk-cap b, .wk-cap span) { font-size: var(--fs-xs) !important; }
+:is(.btn, .tab-name, .at-tags li, .ws-jump a, .cs-desc, .gf-note, .sc-note, .gf-figma, .sc-link, .case-back, .psa-mood li, .sc-poster-foot, .ws-more, .am-contact dd, .sc-frame p, .sc-cc li, .sc-twists span, .psa-stats span) { font-size: var(--fs-sm) !important; }
+:is(.am-bio p, .am-skill ul, .am-lists ul, .entry-text, .about-text, .gf-overview > p, .gf-text, .gf-cards li, .gf-steps li, .sc-text, .sc-synopsis p, .sc-twist-c, .sc-twist-s, .sc-poster p, .sc-values-out, .psa-event-info p, .gf-meta dd, .sc-credits dd, .ws-sub-text, .sc-marquee-sub, .sc-scene > p, .gf-sec > p) { font-size: var(--fs-body) !important; }
+:is(.gf-cards h3, .gf-steps h3, .entry-head h3, .sc-poster h3, .sc-frame h3, .psa-event-info h3, .am-skill h4, .am-hello, .gf-label, .sc-label, .sc-kicker, .gf-reveal-kicker, .gf-meta dt, .sc-credits dt, .gf-sub, .sc-sub, .gf-tagline, .sc-lede, .sc-values-in, .sc-frame-n) { font-size: var(--fs-h3) !important; }
+:is(.gf-sec h2, .sc-h, .am-label, .am-lists h3, .gf-problem-q, .sc-plot, .sc-tagline-text, .psa-stats b) { font-size: var(--fs-h2) !important; }
+.sc-note b, .gf-note b, .entry-head h3 span { font-size: inherit !important; }
+:is(.psa-event-info .psa-when, .psa-nums span) { font-size: var(--fs-xs) !important; }
+:is(.sc-scene p.sc-note, .sc-scene p.sc-hint, .sc-poster p.sc-poster-foot, .cs-tab span) { font-size: var(--fs-sm) !important; }
+.sc-scene p.sc-hint { font-size: var(--fs-xs) !important; }
+:is(.sc-reqs li, .sc-values li) { font-size: var(--fs-body) !important; }
+.psa-nums b { font-size: var(--fs-h3) !important; }
+.gf-phone span { font-size: var(--fs-xs) !important; }
+
+/* case study heroes: a dashed outline drawn around the prototype, like the pill headings */
+.hero .case-phone:not(.case-laptop) { outline: 2px dashed rgba(68, 48, 37, .5); outline-offset: clamp(.7rem, 1.4vw, 1.1rem); }
+.hero .case-laptop-hero::after { content: ""; position: absolute; inset: 2% 1.5% 1% 1%; z-index: -1; border: 2px dashed rgba(68, 48, 37, .5); border-radius: 1.6rem; pointer-events: none; } /* inside the figure so it never runs off the right edge */
+
+/* About title: the dot of the "?" in "Maleeha?" is the home page's six-petal flower */
+.q-mark { position: relative; display: inline-block; }
+.q-glyph { display: inline-block; clip-path: inset(-50% -50% var(--q-cut, 30%) -50%); } /* hides the font's own dot under the hook */
+.q-flower {
+  position: absolute; left: 50%; top: 79%; width: .2em; height: .2em; translate: -55% -50%;
+  color: currentColor; /* still, like the flower dot on the home page i */
+}
+@media (prefers-reduced-motion: reduce) { .q-flower { animation: none; } }
+/* the basket picture keeps its shape: it's the biggest basket that fits the space, sitting on the bottom edge (level with "Adaptability") */
+.am-lists .basket { width: 100%; container-type: size; }
+.am-lists .bk-fit {
+  position: absolute; left: 0; bottom: 0;
+  width: min(100cqw, calc(100cqh * 644 / 374)); aspect-ratio: 644 / 374;
+  container-type: inline-size;
+}
+@media (max-width: 480px) { .am-lists .basket { flex: none; width: min(100%, 17rem); height: auto; aspect-ratio: 644 / 374; margin-bottom: 0; } } /* stacked on phones: nothing beside it to match, so a fixed size */
+
+/* ===== grid paper on every page, fading out towards the top ===== */
+body::before {
+  background-image:
+    linear-gradient(90deg, rgba(36, 23, 16, .05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(36, 23, 16, .05) 1px, transparent 1px) !important;
+  background-size: var(--ruled) var(--ruled), var(--ruled) var(--ruled) !important;
+  background-position: 0 0, 0 0 !important;
+  background-repeat: repeat, repeat !important;
+  /* invisible at the very top, fully there about one screen down */
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 min(85vh, 760px));
+  mask-image: linear-gradient(to bottom, transparent 0, #000 min(85vh, 760px));
+}
+
+/* ===== titles centred on Home, About and Workspace (case studies keep the title left, device right) ===== */
+.hero-title--serif:not(.case-h) { align-items: center; text-align: center; }
+.hero-title--serif:not(.case-h) .pf { margin-left: 0; }
+body:not(.page-case) .hero .at-wrap { display: flex; flex-direction: column; align-items: center; text-align: center; width: 100%; }
+body:not(.page-case) .hero .at-tags { justify-content: center; margin-left: 0; }
+body:not(.page-case) .hero .ws-sub { align-items: center; }
+body:not(.page-case) .hero .ws-jump { justify-content: center; }
+
+/* Home: no paper under the title; the "i'm a multimedia designer who:" line sits where the tag buttons sit on About/Workspace */
+.home-sub { flex-direction: column; align-items: center; flex-wrap: nowrap; gap: .35em; }
+.home-sub .nc-lead { margin: 0; position: static; top: auto; font-size: 1em; font-weight: 500; line-height: 1.3; color: var(--aloe); }
+.home-sub .nc-rotator {
+  margin: 0; min-height: 1.4em; display: grid; justify-items: center; align-content: start;
+  font-size: 1.9em; font-weight: 700; line-height: 1.3; letter-spacing: -.01em; color: var(--ink);
+}
+.home-sub .nc-word { line-height: 1.3; }
+
+/* small first lines ("maleeha's", "who's", "the") and the home "i'm a multimedia designer" line sit flush left
+   with the rest of the page; the big word stays centred */
+body:not(.page-case) .hero .at-wrap { align-items: stretch; }
+.hero-title--serif:not(.case-h) { align-items: stretch; text-align: left; width: 100%; }
+.hero-title--serif:not(.case-h) .h-name { align-self: flex-start; }
+.hero-title--serif:not(.case-h) .h-port { align-self: center; }
+.home-sub { align-items: flex-start; text-align: left; }
+.home-sub .nc-rotator { justify-items: start; }
+
+/* titles centred again: small first line and big word both centred (Home, About, Workspace) */
+.hero-title--serif:not(.case-h) { align-items: center; text-align: center; }
+.hero-title--serif:not(.case-h) .h-name, .hero-title--serif:not(.case-h) .h-port { align-self: center; }
+
+/* About / Workspace: tags (and the Workspace line under them) start under the big cursive word, not centred */
+body:not(.page-case) .hero .at-tags { justify-content: flex-start; }
+body:not(.page-case) .hero .ws-sub { align-items: flex-start; text-align: left; }
+body:not(.page-case) .hero .ws-jump { justify-content: flex-start; }
+
+/* final: big cursive word centred; the small first line ("maleeha's", "who's", "the") back to flush left */
+.hero-title--serif:not(.case-h) { align-items: stretch; text-align: left; }
+.hero-title--serif:not(.case-h) .h-name { align-self: flex-start; }
+.hero-title--serif:not(.case-h) .h-port { align-self: center; }
+
+/* the "?" flower on About: same colour and size as the flower dot on the home page "i" */
+.q-flower { color: #6B2E22 !important; width: .3em !important; height: .3em !important; }
+
+/* ===== stitched (cross-stitch chart) titles: Portfolio / Maleeha? / Workspace =====
+   Every title uses the same stitch size, so the three pages match. The part below the baseline
+   (the f's tail, the p's tail) hangs down without pushing the tags further away. */
+.hero-title--serif .pf.pf-stitch { --stitch: calc(var(--t) * .042); display: block; margin: 0; font-size: inherit; line-height: 0; }
+.pf-stitch .stitch { display: block; width: auto; max-width: none; }
+.stitch--portfolio { height: calc(45 * var(--stitch)); margin-bottom: calc(-10 * var(--stitch)); }
+.stitch--maleeha   { height: calc(40 * var(--stitch)); margin-bottom: calc(-3 * var(--stitch)); }
+.stitch--workspace { height: calc(53 * var(--stitch)); margin-bottom: calc(-13 * var(--stitch)); }
+.hero-title--serif:not(.case-h) .h-port { margin-top: calc(var(--t) * .12); }
+@media (max-width: 560px) { .hero-title--serif .pf.pf-stitch { --stitch: min(calc(var(--t) * .042), calc((100vw - 2.5rem) / 175)); } }
+
+/* tag buttons a size smaller, so the row never runs wider than the title above it */
+body:not(.page-case) .hero .at-tags { font-size: clamp(.56rem, calc(var(--t) * .12), .76rem); }
+body:not(.page-case) .hero .ws-jump a { font-size: 1em; }
+body:not(.page-case) .hero .at-tags li, body:not(.page-case) .hero .ws-jump a { font-size: clamp(.56rem, calc(var(--t) * .12), .74rem) !important; }
+body:not(.page-case) .hero .ws-sub-text { font-size: clamp(.6rem, calc(var(--t) * .13), .8rem) !important; }
+/* stitched dots instead of flowers: "Maleeha?" is 37 stitches tall with nothing below the baseline;
+   the p tail in "Workspace" keeps its space so the tag buttons sit clear of it */
+.stitch--maleeha { height: calc(37 * var(--stitch)); margin-bottom: 0; }
+.stitch--workspace { margin-bottom: calc(1 * var(--stitch)); }
+
+/* ===== home projects: three modern boxes side by side inside the brown "projects" folder ===== */
+.pboxes { list-style: none; margin: 0; padding: clamp(.5rem, 2vw, 1.5rem) 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 2.2vw, 1.75rem); }
+.pbox {
+  display: flex; flex-direction: column; height: 100%; overflow: hidden; text-decoration: none; color: var(--choc);
+  background: #FBF6F1; border-radius: 18px;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .4) inset, 0 18px 36px -22px rgba(0, 0, 0, .55);
+  rotate: 0deg; transition: rotate .45s var(--ease), translate .45s var(--ease), box-shadow .45s var(--ease);
+}
+.pbox:hover, .pbox:focus-visible { rotate: -1.2deg; translate: 0 -6px; box-shadow: 0 1px 0 rgba(255, 255, 255, .4) inset, 0 28px 48px -22px rgba(0, 0, 0, .6); outline: none; }
+.pboxes li:nth-child(even) .pbox:hover, .pboxes li:nth-child(even) .pbox:focus-visible { rotate: 1.2deg; }
+.pbox-media { display: grid; place-items: center; aspect-ratio: 4 / 3; background: var(--tile, #F3ECE6); }
+.pbox-media img { width: 46%; height: auto; mix-blend-mode: multiply; }
+.pbox-media img.pbox-logo--light { width: 62%; mix-blend-mode: normal; }
+.pbox-body { display: flex; flex-direction: column; gap: .45rem; flex: 1; padding: 1.15rem 1.25rem 1.3rem; }
+.pbox-meta { display: flex; justify-content: space-between; font-size: var(--fs-xs, .75rem); font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--milk); }
+.pbox-name { font-size: var(--fs-h3, 1.15rem); font-weight: 800; letter-spacing: -.01em; color: var(--choc); }
+.pbox-desc { font-size: var(--fs-body, .95rem); line-height: 1.6; color: #6E5446; }
+.pbox-note { font-size: var(--fs-xs, .75rem); font-style: italic; color: var(--milk); }
+.pbox-link { display: inline-flex; align-items: center; gap: .4em; margin-top: auto; padding-top: .5rem; font-size: var(--fs-sm, .85rem); font-weight: 700; color: var(--choc); }
+.pbox:hover .pbox-link { color: var(--aloe); }
+@media (max-width: 900px) { .pboxes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .pboxes { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .pbox { transition: none; } }
+
+/* stitched titles much bigger, tucked up so they overlap the small line above ("maleeha's", "who's", "the") */
+.hero-title--serif .pf.pf-stitch { --stitch: min(calc(var(--t) * .068), calc((100vw - 2 * var(--gutter)) / 178)); }
+.hero-title--serif:not(.case-h) .h-port { margin-top: calc(var(--t) * -.42); position: relative; z-index: 0; }
+.hero-title--serif:not(.case-h) .h-name { position: relative; z-index: 1; }
+@media (max-width: 560px) { .hero-title--serif .pf.pf-stitch { --stitch: calc((100vw - 2rem) / 175); } .hero-title--serif:not(.case-h) .h-port { margin-top: calc(var(--t) * -.25); } }
+
+/* home projects: one per row, each box spanning the folder (logo tile left, text right) */
+.pboxes { grid-template-columns: 1fr !important; gap: clamp(1rem, 2vw, 1.5rem); }
+.pbox { flex-direction: row; min-height: clamp(12rem, 22vw, 16rem); }
+.pbox-media { flex: 0 0 38%; aspect-ratio: auto; }
+.pbox-media img { width: 38%; }
+.pbox-media img.pbox-logo--light { width: 56%; }
+.pbox-body { justify-content: center; padding: clamp(1.25rem, 3vw, 2.25rem) clamp(1.25rem, 3.5vw, 2.75rem); gap: .55rem; }
+.pbox-desc { max-width: 34rem; }
+.pbox-link { margin-top: .6rem; }
+.pbox:hover, .pbox:focus-visible { rotate: -.5deg; }
+.pboxes li:nth-child(even) .pbox:hover, .pboxes li:nth-child(even) .pbox:focus-visible { rotate: .5deg; }
+@media (max-width: 640px) { .pbox { flex-direction: column; } .pbox-media { flex-basis: auto; aspect-ratio: 16 / 10; } }
+/* stitched word only just overlaps the small line above */
+.hero-title--serif:not(.case-h) .h-port { margin-top: calc(var(--t) * -.12); }
+@media (max-width: 560px) { .hero-title--serif:not(.case-h) .h-port { margin-top: calc(var(--t) * -.08); } }
+/* stitched word a little lower again */
+.hero-title--serif:not(.case-h) .h-port { margin-top: calc(var(--t) * .02); }
+@media (max-width: 560px) { .hero-title--serif:not(.case-h) .h-port { margin-top: calc(var(--t) * .02); } }

@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300..900;1,300..900&amp;family=Playfair+Display:ital,wght@0,400..900;1,400..900&amp;display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="css/styles.css?v=20261204" />
+  <link rel="stylesheet" href="css/styles.css?v=20261216" />
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -99,6 +99,13 @@
         <line x1="4.2" y1="16.5" x2="19.8" y2="7.5" />
       </g>
     </symbol>
+    <symbol id="i-pencil" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 20 L5 15.5 L16 4.5 a2.1 2.1 0 0 1 3 0 l.5 .5 a2.1 2.1 0 0 1 0 3 L8.5 19 Z" />
+        <path d="M14 6.5 L17.5 10" />
+        <path d="M5 15.5 L8.5 19" />
+      </g>
+    </symbol>
     <symbol id="i-arrow" viewBox="0 0 16 16">
       <path d="M4 12 L12 4 M5.5 4 H12 V10.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
     </symbol>
@@ -131,23 +138,23 @@
 
   <main id="top">
     <!-- ============ HERO ============ -->
-    <section class="hero" aria-labelledby="heroTitle">
+    <section class="hero hero--about" aria-labelledby="heroTitle">
       <div class="hero-inner">
         <div class="hero-copy">
           <!-- "maleeha's" in bold brown, "Portfolio" in one big italic serif; the asterisk is the dot on the i -->
-          <h1 class="hero-title hero-title--serif" id="heroTitle" aria-label="maleeha’s Portfolio">
-            <span class="h-name" aria-hidden="true">maleeha’s</span>
-            <span class="h-port" aria-hidden="true"><span class="pf">Portfol<span class="i-star">ı<svg class="star star--flower" viewBox="-100 -100 200 200" aria-hidden="true"><g fill="currentColor"><use href="#petal" /><use href="#petal" transform="rotate(60)" /><use href="#petal" transform="rotate(120)" /><use href="#petal" transform="rotate(180)" /><use href="#petal" transform="rotate(240)" /><use href="#petal" transform="rotate(300)" /><circle r="24" /></g></svg></span>o</span></span>
-          </h1>
+          <!-- built like the About and Workspace titles: the line under the title sits where their tag buttons sit -->
+          <div class="at-wrap">
+            <h1 class="hero-title hero-title--serif" id="heroTitle" aria-label="maleeha’s Portfolio">
+              <span class="h-name" aria-hidden="true">maleeha’s</span>
+              <span class="h-port" aria-hidden="true"><span class="pf pf-stitch"><img class="stitch stitch--portfolio" src="assets/titles/portfolio.svg?v=2" alt="" width="137" height="45" decoding="async" /></span></span>
+            </h1>
+          </div>
 
-          <div class="notecard-wrap">
-            <!-- more sheets of paper tucked underneath the note card -->
-            <div class="notecard-under notecard-under--back" aria-hidden="true"></div>
-            <div class="notecard-under" aria-hidden="true"></div>
-            <svg class="clip clip--back" aria-hidden="true"><use href="#i-paperclip-long" /></svg>
+          <!-- invisible copy of the old paper: keeps the title and arrow in the same spot as on About and Workspace -->
+          <div class="notecard-wrap at-ghost">
             <div class="notecard">
-              <p class="nc-lead">i’m a multimedia designer who:</p>
-              <p class="nc-rotator" aria-live="polite"><span class="nc-word" id="ncWord"><em>designs</em> for user experience</span></p>
+              <p class="nc-lead" aria-hidden="true">&nbsp;</p>
+              <p class="nc-rotator" aria-hidden="true"><span class="nc-word">&nbsp;</span></p>
               <!-- simple arrow: click to scroll down to the project folders -->
               <a class="nc-arrow" href="#projects" aria-label="Scroll down to my projects">
                 <svg viewBox="0 0 24 48" aria-hidden="true">
@@ -156,27 +163,13 @@
                 </svg>
               </a>
             </div>
-            <svg class="clip clip--front" aria-hidden="true"><use href="#i-paperclip-front-long" /></svg>
           </div>
         </div>
 
         <!-- Reserved space beside your name. Add anything you like here. -->
         <div class="hero-aside" aria-hidden="true">
           <!-- faint six-petal flower, slowly spinning behind the note card -->
-          <svg class="hero-flower" viewBox="-100 -100 200 200">
-            <defs>
-              <path id="petal" d="M-10 2 C-16 -26 -33 -50 -32 -66 A26 26 0 0 1 20 -78 C26 -60 17 -30 12 2 Z" />
-            </defs>
-            <g fill="currentColor">
-              <use href="#petal" />
-              <use href="#petal" transform="rotate(60)" />
-              <use href="#petal" transform="rotate(120)" />
-              <use href="#petal" transform="rotate(180)" />
-              <use href="#petal" transform="rotate(240)" />
-              <use href="#petal" transform="rotate(300)" />
-              <circle r="24" />
-            </g>
-          </svg>
+          <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><path id="petal" d="M-10 2 C-16 -26 -33 -50 -32 -66 A26 26 0 0 1 20 -78 C26 -60 17 -30 12 2 Z" /></defs></svg>
         </div>
       </div>
     </section>
@@ -219,85 +212,42 @@
           <div class="folder-body">
             <div class="folder-reveal">
               <div class="folder-reveal-inner">
-                <ul class="cases">
-
-                  <!-- ===== UW PSA ===== -->
-                  <li class="case-item">
-                    <a class="casestudy" href="psa.html" aria-label="Open the UW PSA case study">
-                      <span class="cs-stage">
-                        <!-- banner peeking out from behind the folder -->
-                        <span class="cs-photo-back"><img src="assets/psa-banner-v2.jpg" alt="UW PSA banner: the PSA logo on green, social media and marketing" width="833" height="2000" decoding="async" loading="lazy" /></span>
-                        <span class="cs-sheet cs-sheet--1"></span>
-                        <span class="cs-sheet cs-sheet--2"></span>
-                        <span class="cs-strip"></span>
-                        <span class="cs-folder">
-                          <span class="cs-tab"><span>proj 01</span></span>
-                          <span class="cs-title">
-                            <span class="cs-name">UW PSA</span>
-                          </span>
-                          <span class="cs-year">JAN 2024 &ndash; APR 2026</span>
-                          <span class="cs-desc">Social media and event marketing for UWaterloo&rsquo;s Pakistani Students&rsquo; Association.</span>
-                        </span>
-                        <!-- polaroid: the PSA logo -->
-                        <span class="cs-polaroid">
-                          <img class="cs-logo" src="assets/psa/psa-logo.png" alt="UWaterloo PSA logo: a green crescent and star" width="1080" height="1080" decoding="async" loading="lazy" />
-                          <span class="cs-pcap">logo not designed by me</span>
-                          <svg class="cs-pclip cs-pclip--back" style="--wire: url(#g-wire-psa)" aria-hidden="true"><use href="#i-pclip" /></svg><svg class="cs-pclip" style="--wire: url(#g-wire-psa)" aria-hidden="true"><use href="#i-pclip-front" /></svg>
-                        </span>
+                <!-- projects: three modern boxes side by side -->
+                <ul class="pboxes">
+                  <li>
+                    <a class="pbox" href="psa.html" aria-label="Open the UW PSA case study">
+                      <span class="pbox-media" style="--tile: #EAF1E8"><img src="assets/psa/psa-logo.png" alt="UWaterloo PSA logo: a green crescent and star" width="1080" height="1080" decoding="async" loading="lazy" /></span>
+                      <span class="pbox-body">
+                        <span class="pbox-meta"><span>2024 &ndash; 2026</span></span>
+                        <span class="pbox-name">UW PSA</span>
+                        <span class="pbox-desc">Social media and event marketing for UWaterloo&rsquo;s Pakistani Students&rsquo; Association.</span>
+                        <span class="pbox-note">logo not designed by me</span>
+                        <span class="pbox-link">View case study <svg class="ico" aria-hidden="true"><use href="#i-arrow" /></svg></span>
                       </span>
                     </a>
                   </li>
-
-                  <!-- ===== GraceFully ===== -->
-                  <li class="case-item">
-                    <a class="casestudy" href="gracefully.html" aria-label="Open the GraceFully case study">
-                      <span class="cs-stage">
-                        <span class="cs-photo-back"><img src="assets/gracefully-2.jpg" alt="GraceFully banner: a food delivery app, for seniors." width="369" height="941" decoding="async" loading="lazy" /></span>
-                        <span class="cs-sheet cs-sheet--1"></span>
-                        <span class="cs-sheet cs-sheet--2"></span>
-                        <span class="cs-strip"></span>
-                        <span class="cs-folder">
-                          <span class="cs-tab"><span>proj 02</span></span>
-                          <span class="cs-title">
-                            <span class="cs-name">GraceFully</span>
-                          </span>
-                          <span class="cs-year">2026</span>
-                          <span class="cs-desc">A food-delivery app and brand I designed to be easy for seniors to use.</span>
-                        </span>
-                        <span class="cs-polaroid">
-                          <img class="cs-logo" src="assets/gracefully.png" alt="GraceFully logo: a smiling red apple" width="1200" height="1176" decoding="async" loading="lazy" />
-                          <svg class="cs-pclip cs-pclip--back" style="--wire: url(#g-wire-sakura)" aria-hidden="true"><use href="#i-pclip" /></svg><svg class="cs-pclip" style="--wire: url(#g-wire-sakura)" aria-hidden="true"><use href="#i-pclip-front" /></svg>
-                        </span>
+                  <li>
+                    <a class="pbox" href="gracefully.html" aria-label="Open the GraceFully case study">
+                      <span class="pbox-media" style="--tile: #FBE6E6"><img src="assets/gracefully.png" alt="GraceFully logo: a smiling red apple" width="1200" height="1176" decoding="async" loading="lazy" /></span>
+                      <span class="pbox-body">
+                        <span class="pbox-meta"><span>2026</span></span>
+                        <span class="pbox-name">GraceFully</span>
+                        <span class="pbox-desc">A food-delivery app and brand I designed to be easy for seniors to use.</span>
+                        <span class="pbox-link">View case study <svg class="ico" aria-hidden="true"><use href="#i-arrow" /></svg></span>
                       </span>
                     </a>
                   </li>
-
-                  <!-- ===== Stratford Cinemas ===== -->
-                  <li class="case-item">
-                    <a class="casestudy" href="stratford.html" aria-label="Open the Stratford Cinemas case study">
-                      <span class="cs-stage">
-                        <!-- banner peeking out from behind the folder -->
-                        <span class="cs-photo-back"><img src="assets/stratford-banner.jpg" alt="Stratford Cinemas banner: the logo over dark cinema seats, with the word redesign" width="833" height="2000" decoding="async" loading="lazy" /></span>
-                        <span class="cs-sheet cs-sheet--1"></span>
-                        <span class="cs-sheet cs-sheet--2"></span>
-                        <span class="cs-strip"></span>
-                        <span class="cs-folder">
-                          <span class="cs-tab"><span>proj 03</span></span>
-                          <span class="cs-title">
-                            <span class="cs-name">Stratford Cinemas</span>
-                          </span>
-                          <span class="cs-year">2025</span>
-                          <span class="cs-desc">A redesign of Stratford&rsquo;s local cinema website, based on surveys and testing with real users.</span>
-                        </span>
-                        <!-- polaroid: the redesigned logo -->
-                        <span class="cs-polaroid">
-                          <img class="cs-logo cs-logo--dark" src="assets/stratford/new-logo-white.png" alt="Stratford Cinemas logo in white on black" width="1419" height="707" decoding="async" loading="lazy" />
-                          <svg class="cs-pclip cs-pclip--back" style="--wire: url(#g-wire-aloe)" aria-hidden="true"><use href="#i-pclip" /></svg><svg class="cs-pclip" style="--wire: url(#g-wire-aloe)" aria-hidden="true"><use href="#i-pclip-front" /></svg>
-                        </span>
+                  <li>
+                    <a class="pbox" href="stratford.html" aria-label="Open the Stratford Cinemas case study">
+                      <span class="pbox-media" style="--tile: #141110"><img class="pbox-logo--light" src="assets/stratford/new-logo-white.png" alt="Stratford Cinemas logo in white on black" width="1419" height="707" decoding="async" loading="lazy" /></span>
+                      <span class="pbox-body">
+                        <span class="pbox-meta"><span>2025</span></span>
+                        <span class="pbox-name">Stratford Cinemas</span>
+                        <span class="pbox-desc">A redesign of Stratford&rsquo;s local cinema website, based on surveys and testing with real users.</span>
+                        <span class="pbox-link">View case study <svg class="ico" aria-hidden="true"><use href="#i-arrow" /></svg></span>
                       </span>
                     </a>
                   </li>
-
                 </ul>
               </div>
             </div>
@@ -322,6 +272,6 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=20261204"></script>
+  <script src="js/main.js?v=20261216"></script>
 </body>
 </html>
