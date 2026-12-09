@@ -2811,3 +2811,113 @@ body:not(.page-case) .hero .at-wrap { align-items: center !important; }
 .hero-title--serif:not(.case-h) { width: fit-content !important; max-width: 100%; margin-inline: auto !important; align-items: flex-start !important; }
 .hero-title--serif:not(.case-h) .h-name, .hero-title--serif:not(.case-h) .h-port { align-self: flex-start !important; }
 body:not(.page-case) .hero .at-tags { left: 0; right: 0; }
+
+/* ===== folder tabs are back: each block has a tab in its own colour, tucked over the block above ===== */
+.folder-tab-row { height: auto !important; padding: 0 calc(var(--edge, 0px) + var(--pad, 3rem) - var(--tab-pad, 1.2rem)) !important; }
+.folder-tab {
+  translate: none !important;
+  padding: .7rem var(--tab-pad, 1.2rem) .55rem !important;
+  background: var(--folder) !important; color: var(--folder-ink) !important;
+  border-radius: var(--tab-r, 14px) var(--tab-r, 14px) 0 0 !important;
+  font-size: .82rem !important; letter-spacing: .02em; text-transform: none;
+}
+.folder-tab::before, .folder-tab::after { content: "" !important; }
+.folder-tab .tab-name--stitch { line-height: 0; }
+.folder-tab .stitch-label { height: clamp(2.3rem, 3.8vw, 3.1rem); }
+/* blocks overlap so each tab sits over the bottom of the block above */
+.folder + .folder { margin-top: -2.4rem !important; }
+.folder:has(+ .folder) .folder-body { padding-bottom: calc(clamp(2.5rem, 5vw, 4rem) + 2.4rem) !important; }
+.folder + .folder:has(.tab-name--stitch) { margin-top: -4.2rem !important; }
+.folder:has(+ .folder .tab-name--stitch) .folder-body { padding-bottom: calc(clamp(2.5rem, 5vw, 4rem) + 4.2rem) !important; }
+/* content starts a comfortable distance under the tab */
+.folder-body { padding-top: clamp(2rem, 4vw, 3rem) !important; }
+.folder:has(.tab-name--stitch) .folder-body, #projects .folder-body { padding-top: clamp(1.5rem, 3vw, 2.25rem) !important; }
+#projects .folder-tab { translate: none !important; }
+
+/* very faint grid inside every block (light lines on dark blocks, dark lines on light ones) */
+.folder-body {
+  background-color: var(--folder) !important;
+  background-image:
+    linear-gradient(90deg, color-mix(in srgb, var(--folder-ink, #241710) 6%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--folder-ink, #241710) 6%, transparent) 1px, transparent 1px) !important;
+  background-size: 24px 24px !important;
+}
+
+/* home: About is brown with pink text, Projects is pink with brown text */
+#about-me { --folder: #443025; --folder-ink: #F2D3CF; --folder-muted: #E3B9B2; }
+#projects { --folder: #F2D3CF; --folder-ink: #443025; --folder-muted: #7F5836; }
+#about-me .kicker { color: #EC9C9D !important; }
+#about-me .about-text { color: #F2D3CF !important; }
+#about-me .btn-ink { background: #F2D3CF !important; color: #443025 !important; border-color: #F2D3CF !important; }
+#about-me .btn-ink:hover, #about-me .btn-ink:focus-visible { background: #EC9C9D !important; border-color: #EC9C9D !important; }
+/* grid fainter */
+.folder-body {
+  background-image:
+    linear-gradient(90deg, color-mix(in srgb, var(--folder-ink, #241710) 3.5%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--folder-ink, #241710) 3.5%, transparent) 1px, transparent 1px) !important;
+}
+
+/* home colours switched back: About is the cream paper colour, Projects is a warm kraft-folder brown */
+#about-me { --folder: #F3ECE4; --folder-ink: var(--ink); --folder-muted: var(--muted); }
+#projects { --folder: #8A6446; --folder-ink: #F7E6E1; --folder-muted: #EAD3C6; }
+#about-me .kicker { color: var(--milk) !important; }
+#about-me .about-text { color: var(--ink) !important; }
+#about-me .btn-ink { background: var(--choc) !important; color: #fff !important; border-color: var(--choc) !important; }
+#about-me .btn-ink:hover, #about-me .btn-ink:focus-visible { background: var(--aloe) !important; border-color: var(--aloe) !important; }
+/* no grid inside the blocks */
+.folder-body { background-image: none !important; }
+/* centre the stitched words optically in their tabs (centre the letter bodies, not the tall loops or tails) */
+.folder-tab:has(.stitch-label) { padding-top: .95rem !important; padding-bottom: .8rem !important; }
+.folder-tab .stitch-label[src*="about-me"] { translate: 0 -12%; }
+.folder-tab .stitch-label[src*="projects"] { translate: 0 10%; }
+
+/* ===== no tabs: each section's label floats just above it, in the section's own colour ===== */
+.folder-tab {
+  background: none !important; padding: 0 !important; border-radius: 0 !important;
+  color: color-mix(in srgb, var(--folder) 62%, var(--choc)) !important;
+  font-size: var(--fs-h3, 1.15rem) !important; font-weight: 700 !important; letter-spacing: -.01em !important;
+}
+.folder-tab::before, .folder-tab::after { content: none !important; }
+.folder-tab-row { padding: 0 calc(var(--edge, 0px) + var(--pad, 3rem)) !important; margin-bottom: clamp(.6rem, 1.2vw, 1rem) !important; }
+.folder-tab .stitch-label { translate: none !important; height: clamp(2.6rem, 4.4vw, 3.6rem) !important; }
+/* sections no longer overlap: the label sits on the page between them */
+.folder + .folder, .folder + .folder:has(.tab-name--stitch) { margin-top: clamp(2.5rem, 5vw, 4rem) !important; }
+.folder:has(+ .folder) .folder-body, .folder:has(+ .folder .tab-name--stitch) .folder-body { padding-bottom: clamp(2.5rem, 5vw, 4rem) !important; }
+.folder-body, .folder:has(.tab-name--stitch) .folder-body, #projects .folder-body { padding-top: clamp(2.25rem, 4.5vw, 3.5rem) !important; }
+
+/* scroll arrow: a soft, continuous bounce */
+@keyframes arrow-bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(10px); } }
+.nc-arrow svg { animation: arrow-bounce 1.6s ease-in-out infinite !important; animation-iteration-count: infinite !important; }
+@media (prefers-reduced-motion: reduce) { .nc-arrow svg { animation: none !important; } }
+
+/* ===== no scroll arrow; titles sit in the middle of the first screen ===== */
+.hero .nc-arrow { display: none !important; }
+body:not(.page-case) .hero .notecard-wrap.at-ghost { display: none !important; }
+body:not(.page-case) .hero { min-height: calc(100svh - var(--header-h, 68px)) !important; padding-bottom: 0 !important; display: flex; }
+body:not(.page-case) .hero .hero-inner { flex: 1; display: flex !important; align-items: center; }
+body:not(.page-case) .hero .hero-copy { flex: 1; justify-content: center !important; padding-block: clamp(2rem, 6vh, 4rem) clamp(4rem, 12vh, 7rem); }
+body:not(.page-case) .hero .at-wrap { margin-block: 0 !important; }
+
+/* stitched "about" / "projects" labels sit a little lower, closer to their sections */
+.folder-tab:has(.stitch-label) { translate: 0 .9rem !important; }
+.folder-tab-row:has(.stitch-label) { margin-bottom: 0 !important; }
+#projects .folder-tab:has(.stitch-label) { translate: 0 calc(.9rem + 8px) !important; }
+
+/* home hero: traced ASCII art, faint, flourish top right and swirl bottom left */
+.hero--about { position: relative; overflow: hidden; }
+.hero-art {
+  position: absolute; z-index: 0; margin: 0; pointer-events: none; white-space: pre;
+  font: min(13px, 1.5vh)/1.02 "Segoe UI Symbol", "DejaVu Sans Mono", monospace;
+  color: var(--aloe); opacity: .18;
+}
+.hero-art--tr { top: clamp(.5rem, 3vh, 2rem); right: clamp(1rem, 5vw, 6rem); }
+.hero-art--bl { bottom: clamp(.5rem, 3vh, 2rem); left: clamp(1rem, 5vw, 6rem); font-size: min(15px, 1.75vh); }
+.hero .hero-inner { position: relative; z-index: 1; }
+@media (max-width: 760px) { .hero-art { opacity: .12; } .hero-art--tr { font-size: 8px; right: -.5rem; } .hero-art--bl { font-size: 9px; left: -.5rem; } }
+
+/* labels back up a little */
+.folder-tab:has(.stitch-label) { translate: 0 .35rem !important; }
+#projects .folder-tab:has(.stitch-label) { translate: 0 calc(.35rem + 8px) !important; }
+#projects .folder-tab:has(.stitch-label) { translate: 0 .35rem !important; }
+/* bottom-left swirl a little lower */
+.hero-art--bl { bottom: clamp(-3rem, -4vh, -1rem); }
