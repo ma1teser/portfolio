@@ -2686,3 +2686,128 @@ body:not(.page-case) .hero .ws-sub-text { font-size: clamp(.6rem, calc(var(--t) 
 /* stitched word a little lower again */
 .hero-title--serif:not(.case-h) .h-port { margin-top: calc(var(--t) * .02); }
 @media (max-width: 560px) { .hero-title--serif:not(.case-h) .h-port { margin-top: calc(var(--t) * .02); } }
+
+/* ===== no more folders: each section is a block of colour with a soft gradient =====
+   The old tab text becomes a small label inside the top of the block; blocks no longer overlap or cast paper shadows. */
+.cabinet { --bm: clamp(.75rem, 2.5vw, 2rem); }
+.folder { filter: none !important; }
+.folder + .folder { margin-top: clamp(1rem, 2.5vw, 1.75rem) !important; }
+.folder-tab-row { position: relative; z-index: 2; height: 0; padding: 0 calc(var(--edge, 0px) + var(--pad, 3rem)) !important; justify-content: flex-start !important; }
+.folder-tab {
+  padding: 0 !important; margin: 0 !important; background: none !important; border-radius: 0 !important; box-shadow: none !important;
+  translate: 0 clamp(1.6rem, 3.2vw, 2.4rem);
+  font-size: var(--fs-xs, .75rem) !important; font-weight: 700; letter-spacing: .16em; text-transform: uppercase;
+  color: var(--folder-muted, var(--muted)) !important; cursor: default !important;
+}
+.folder-tab .tab-name { font-size: inherit !important; }
+.folder-tab::before, .folder-tab::after { content: none !important; }
+.folder-body {
+  margin-inline: var(--bm);
+  padding-left: calc(var(--edge, 0px) + var(--pad, 3rem) - var(--bm)) !important;
+  padding-right: calc(var(--edge, 0px) + var(--pad, 3rem) - var(--bm)) !important;
+  padding-top: clamp(4rem, 7.5vw, 5.75rem) !important;
+  padding-bottom: clamp(2.5rem, 5vw, 4rem) !important;
+  border-radius: clamp(18px, 2.4vw, 30px) !important;
+  background: linear-gradient(165deg, color-mix(in srgb, var(--folder) 86%, #fff) 0%, var(--folder) 45%, color-mix(in srgb, var(--folder) 90%, #000) 100%) !important;
+}
+.folder:last-child .folder-body { padding-bottom: clamp(2.5rem, 5vw, 4rem) !important; }
+.folder.folder--projects .folder-body { padding-bottom: clamp(2.5rem, 5vw, 4rem) !important; }
+/* blocks: flat colour, stacked edge to edge with no space between them */
+.cabinet { --bm: 0px; }
+.folder + .folder { margin-top: 0 !important; }
+.folder-body { background: var(--folder) !important; border-radius: 0 !important; margin-inline: 0; }
+
+/* stitched "about me" / "projects" labels at the top of their blocks */
+.folder-tab .tab-name--stitch { display: block; line-height: 0; }
+.stitch-label { display: block; width: auto; height: clamp(3.2rem, 6vw, 4.6rem); }
+.folder:has(.tab-name--stitch) .folder-body { padding-top: clamp(6.5rem, 11vw, 8.5rem) !important; }
+
+/* faint traced flourish behind each block */
+.folder-body { position: relative; overflow: hidden; }
+.folder-reveal { position: relative; z-index: 1; }
+.ascii-bg {
+  position: absolute; top: 50%; z-index: 0; margin: 0; pointer-events: none;
+  font: min(16px, 1.9vh)/1.02 "Segoe UI Symbol", "DejaVu Sans Mono", monospace; white-space: pre;
+  color: var(--folder-ink, var(--ink)); opacity: .07; translate: 0 -50%;
+}
+.ascii-bg--right { right: clamp(-2rem, 2vw, 4rem); }
+.ascii-bg--left { left: clamp(-2rem, 2vw, 4rem); scale: -1 1; }
+@media (max-width: 640px) { .ascii-bg { font-size: 10px; opacity: .06; } }
+/* stitched labels sit fully inside their block, clear of the edge above */
+.folder:has(.tab-name--stitch) .folder-tab { translate: 0 clamp(2.6rem, 4.5vw, 3.6rem); }
+.folder:has(.tab-name--stitch) .folder-body { padding-top: clamp(8.5rem, 14vw, 11rem) !important; }
+/* the flower branch is drawn as-is (not mirrored) and a little larger */
+.ascii-bg--branch { scale: none !important; font-size: min(18px, 2.1vh); }
+@media (max-width: 640px) { .ascii-bg--branch { font-size: 11px; } }
+
+/* project boxes: the project banner fills the left of each box and fades into the cream where the info sits */
+.pbox { position: relative; min-height: clamp(13rem, 21vw, 17rem); }
+.pbox-media.pbox-media--banner { position: relative; flex: 0 0 60%; background: none; overflow: hidden; }
+.pbox-media--banner img { position: absolute; inset: 0; width: 100% !important; height: 100%; object-fit: cover; object-position: left center; mix-blend-mode: normal !important; }
+.pbox-media--banner::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to right, rgba(251, 246, 241, 0) 40%, rgba(251, 246, 241, .75) 75%, #FBF6F1 100%); }
+.pbox-media--banner + .pbox-body { margin-left: -6%; position: relative; z-index: 1; }
+@media (max-width: 640px) {
+  .pbox-media.pbox-media--banner { flex-basis: auto; aspect-ratio: 2000 / 833; }
+  .pbox-media--banner::after { background: linear-gradient(to bottom, rgba(251, 246, 241, 0) 45%, #FBF6F1 100%); }
+  .pbox-media--banner + .pbox-body { margin-left: 0; margin-top: -1.5rem; }
+}
+
+/* less space between the "about me" / "projects" labels and the content under them */
+.folder:has(.tab-name--stitch) .folder-body { padding-top: clamp(5.75rem, 8.5vw, 7.25rem) !important; }
+/* content starts right under the stitched label (no leftover folder padding) */
+.folder:has(.tab-name--stitch) .folder-content { padding-top: 0 !important; }
+.folder:has(.tab-name--stitch) .pboxes { padding-top: 0 !important; }
+
+/* ===== project boxes: the whole banner shows; hovering reveals the project info on grid paper ===== */
+.pbox { display: block !important; position: relative; overflow: hidden; min-height: 0 !important; aspect-ratio: 2000 / 833; background: #FBF6F1; }
+.pbox-media.pbox-media--banner { position: absolute !important; inset: 0; flex: none !important; aspect-ratio: auto !important; }
+.pbox-media--banner::after { content: none !important; }
+.pbox-media--banner img { object-position: center !important; transition: scale .6s var(--ease); }
+.pbox-media--banner + .pbox-body {
+  position: absolute !important; inset: 0; z-index: 2; margin: 0 !important;
+  display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
+  padding: clamp(1.5rem, 4vw, 3.5rem) clamp(1.5rem, 5vw, 4.5rem) !important;
+  background-color: #FBF6F1;
+  background-image:
+    linear-gradient(90deg, rgba(68, 48, 37, .09) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(68, 48, 37, .09) 1px, transparent 1px);
+  background-size: 24px 24px;
+  opacity: 0; transition: opacity .45s var(--ease);
+}
+.pbox:hover .pbox-body, .pbox:focus-visible .pbox-body { opacity: 1; }
+.pbox:hover .pbox-media--banner img, .pbox:focus-visible .pbox-media--banner img { scale: 1.03; }
+.pbox:hover, .pbox:focus-visible { rotate: 0deg !important; translate: 0 -4px; }
+.pbox-body .pbox-desc { max-width: 38rem; }
+/* phones and tablets (no hover): banner on top, info underneath on grid paper */
+@media (hover: none), (max-width: 640px) {
+  .pbox { aspect-ratio: auto; }
+  .pbox-media.pbox-media--banner { position: relative !important; aspect-ratio: 2000 / 833 !important; }
+  .pbox-media--banner + .pbox-body { position: relative !important; opacity: 1; padding: 1.25rem 1.25rem 1.4rem !important; }
+}
+@media (prefers-reduced-motion: reduce) { .pbox-media--banner + .pbox-body, .pbox-media--banner img { transition: none; } }
+/* bigger info text inside the hover panel */
+.pbox-media--banner + .pbox-body .pbox-name { font-size: clamp(1.4rem, 2.6vw, 2.1rem) !important; }
+.pbox-media--banner + .pbox-body .pbox-desc { font-size: clamp(.95rem, 1.3vw, 1.1rem) !important; }
+.pbox-media--banner + .pbox-body .pbox-meta { font-size: .8rem !important; }
+.pbox-media--banner + .pbox-body .pbox-link { font-size: .95rem !important; }
+@media (hover: none), (max-width: 640px) { .pbox-media--banner + .pbox-body .pbox-name { font-size: 1.25rem !important; } .pbox-media--banner + .pbox-body .pbox-desc { font-size: .95rem !important; } }
+/* ASCII art colour: brown on the light blocks, white on the dark ones */
+.ascii-bg { color: var(--aloe) !important; opacity: .16 !important; }
+:is(.folder--choc, .folder--projects, .folder--gf, .folder--sc, .folder--psa) .ascii-bg { color: #fff !important; opacity: .12 !important; }
+/* "about me" blocks: the ASCII art starts up level with the stitched title instead of sitting mid-block */
+:is(#about-me, #intro) .ascii-bg { top: clamp(1rem, 2vw, 1.5rem) !important; translate: 0 0 !important; }
+/* "projects" label a little lower in its block */
+#projects .folder-tab { translate: 0 calc(clamp(2.6rem, 4.5vw, 3.6rem) + 1.1rem) !important; }
+#projects .folder-body { padding-top: calc(clamp(5.75rem, 8.5vw, 7.25rem) + 1.1rem) !important; }
+/* "about me" blocks: the ASCII art rises above the block, up towards the page title */
+:is(#about-me, #intro) .folder-body { overflow: visible; }
+:is(#about-me, #intro) .ascii-bg { top: clamp(-17rem, -19vw, -9rem) !important; }
+/* ASCII art switched off for now (main.js no longer adds it) */
+.ascii-bg { display: none !important; }
+
+/* title group centred as a whole: the small first line starts at the stitched word's left edge,
+   and the pair sits in the middle of the page */
+body:not(.page-case) .hero .at-wrap { align-items: center !important; }
+.hero-title--serif:not(.case-h) { width: fit-content !important; max-width: 100%; margin-inline: auto !important; align-items: flex-start !important; }
+.hero-title--serif:not(.case-h) .h-name, .hero-title--serif:not(.case-h) .h-port { align-self: flex-start !important; }
+body:not(.page-case) .hero .at-tags { left: 0; right: 0; }
