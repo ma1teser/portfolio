@@ -3542,6 +3542,83 @@ h2:has(> .stitch-word) { display: block !important; width: auto !important; max-
 /* PSA logo: the image has a solid white background — blend it away so only the logo shows on the page */
 .psa-wordmark img { mix-blend-mode: multiply; }
 /* PSA hero phone: leaning clockwise (top to the right), like the sketch */
-@media (min-width: 761px) { .hero .psa-phone { rotate: 24deg; margin-top: -36px !important; margin-left: -20px !important; } }
+@media (min-width: 761px) { .hero .psa-phone { rotate: 16deg; margin-top: -36px !important; margin-left: -20px !important; } }
 /* every PSA logo: the file's white square background blends into whatever is behind it (cream disc, green page, grid) */
 img[src*="psa/psa-logo"] { mix-blend-mode: multiply; }
+/* the PSA logo file is now transparent, so no blending trick needed */
+img[src*="psa/psa-logo"] { mix-blend-mode: normal !important; }
+
+/* ===== Case studies: info groups in pixel boxes (like the About windows, without the title bar) =====
+   the frame + fill are drawn on ::before with stepped pixel corners; the offset shadow comes from the item's filter */
+.page-case :is(.gf-cards > li, .psa-stats > li, .sc-twists > li, .sc-values > li, .sc-findings > *) {
+  --px-line: color-mix(in srgb, var(--folder-ink, #F4F1EE) 55%, transparent);
+  --px-fill: color-mix(in srgb, var(--folder-ink, #F4F1EE) 6%, transparent);
+  --px-shadow: color-mix(in srgb, var(--folder-ink, #F4F1EE) 18%, transparent);
+  position: relative; isolation: isolate;
+  padding: clamp(1rem, 1.6vw, 1.35rem) clamp(1rem, 1.8vw, 1.5rem) !important;
+  border: 0 !important; background: none !important; border-radius: 0 !important;
+  filter: drop-shadow(5px 5px 0 var(--px-shadow));
+}
+.page-case :is(.gf-cards > li, .psa-stats > li, .sc-twists > li, .sc-values > li, .sc-findings > *)::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: var(--px-fill);
+  box-shadow: inset 0 0 0 2px var(--px-line);
+  clip-path: polygon(0 6px, 3px 6px, 3px 3px, 6px 3px, 6px 0, calc(100% - 6px) 0, calc(100% - 6px) 3px, calc(100% - 3px) 3px, calc(100% - 3px) 6px, 100% 6px, 100% calc(100% - 6px), calc(100% - 3px) calc(100% - 6px), calc(100% - 3px) calc(100% - 3px), calc(100% - 6px) calc(100% - 3px), calc(100% - 6px) 100%, 6px 100%, 6px calc(100% - 3px), 3px calc(100% - 3px), 3px calc(100% - 6px), 0 calc(100% - 6px));
+}
+/* room between the boxes */
+.page-case :is(.gf-cards, .psa-stats, .sc-values, .sc-findings) { gap: clamp(1rem, 2vw, 1.5rem) !important; }
+.page-case .sc-twists { display: grid; gap: clamp(1rem, 2vw, 1.5rem) !important; }
+/* the offset shadow is its own layer behind the frame (a filter would double the text too) */
+.page-case :is(.gf-cards > li, .psa-stats > li, .sc-twists > li, .sc-values > li, .sc-findings > *) { filter: none !important; }
+.page-case :is(.gf-cards > li, .psa-stats > li, .sc-twists > li, .sc-values > li, .sc-findings > *)::after {
+  content: "" !important; position: absolute; inset: 0; z-index: -2; pointer-events: none; translate: 5px 5px;
+  background: var(--px-shadow);
+  clip-path: polygon(0 6px, 3px 6px, 3px 3px, 6px 3px, 6px 0, calc(100% - 6px) 0, calc(100% - 6px) 3px, calc(100% - 3px) 3px, calc(100% - 3px) 6px, 100% 6px, 100% calc(100% - 6px), calc(100% - 3px) calc(100% - 6px), calc(100% - 3px) calc(100% - 3px), calc(100% - 6px) calc(100% - 3px), calc(100% - 6px) 100%, 6px 100%, 6px calc(100% - 3px), 3px calc(100% - 3px), 3px calc(100% - 6px), 0 calc(100% - 6px));
+}
+/* the box fill is solid (page colour mixed with a little light) so the shadow layer doesn't show through it */
+.page-case :is(.gf-cards > li, .psa-stats > li, .sc-twists > li, .sc-values > li, .sc-findings > *) {
+  --px-fill: color-mix(in srgb, var(--folder-ink, #F4F1EE) 6%, var(--folder, #262626));
+}
+
+/* case studies: Role / Team / Tools / Timeline (and Stratford's credits) in the same pixel boxes */
+.page-case :is(.gf-meta > div, .sc-credits > div) {
+  --px-line: color-mix(in srgb, var(--folder-ink, #F4F1EE) 55%, transparent);
+  --px-fill: color-mix(in srgb, var(--folder-ink, #F4F1EE) 6%, var(--folder, #262626));
+  --px-shadow: color-mix(in srgb, var(--folder-ink, #F4F1EE) 18%, transparent);
+  position: relative; isolation: isolate;
+  padding: clamp(.9rem, 1.4vw, 1.15rem) clamp(1rem, 1.6vw, 1.3rem) !important;
+  border: 0 !important; background: none !important; border-radius: 0 !important;
+}
+.page-case :is(.gf-meta > div, .sc-credits > div)::before,
+.page-case :is(.gf-meta > div, .sc-credits > div)::after {
+  content: "" !important; position: absolute; inset: 0; pointer-events: none;
+  clip-path: polygon(0 6px, 3px 6px, 3px 3px, 6px 3px, 6px 0, calc(100% - 6px) 0, calc(100% - 6px) 3px, calc(100% - 3px) 3px, calc(100% - 3px) 6px, 100% 6px, 100% calc(100% - 6px), calc(100% - 3px) calc(100% - 6px), calc(100% - 3px) calc(100% - 3px), calc(100% - 6px) calc(100% - 3px), calc(100% - 6px) 100%, 6px 100%, 6px calc(100% - 3px), 3px calc(100% - 3px), 3px calc(100% - 6px), 0 calc(100% - 6px));
+}
+.page-case :is(.gf-meta > div, .sc-credits > div)::before { z-index: -1; background: var(--px-fill); box-shadow: inset 0 0 0 2px var(--px-line); }
+.page-case :is(.gf-meta > div, .sc-credits > div)::after { z-index: -2; translate: 5px 5px; background: var(--px-shadow); }
+.page-case :is(.gf-meta, .sc-credits) { gap: clamp(1rem, 2vw, 1.5rem) !important; }
+
+/* a line under the logo + tagline at the top of the GraceFully and PSA case studies */
+.page-case header:has(> .gf-tagline)::after {
+  content: ""; display: block; height: 2px; width: min(100%, 42rem); margin: clamp(1.4rem, 2.5vw, 2rem) auto 0;
+  background: color-mix(in srgb, var(--folder-ink, #F4F1EE) 45%, transparent);
+}
+
+/* case study section titles (Process, Challenges & Solutions, Reflection…): bold Montserrat, same size as the project names on Home */
+body.page-case .gf-sec h2, body.page-case h2.sc-h {
+  font-family: var(--font) !important; font-weight: 800 !important; letter-spacing: -.01em !important; line-height: 1.05 !important;
+  font-size: clamp(1.7rem, 3.2vw, 2.6rem) !important; text-transform: none !important;
+}
+/* "The challenge" / "Problem statement" labels: same bold title style as the section titles */
+body.page-case .gf-problem .gf-label, body.page-case .sc-problem .sc-label {
+  display: block !important; font-family: var(--font) !important; font-weight: 800 !important; letter-spacing: -.01em !important;
+  line-height: 1.05 !important; font-size: clamp(1.7rem, 3.2vw, 2.6rem) !important; text-transform: none !important;
+  color: var(--folder-ink, #F4F1EE) !important; margin-bottom: .6em !important;
+}
+/* the tagline under the logo (PSA, GraceFully): same bold title style */
+body.page-case header > .gf-tagline {
+  font-family: var(--font) !important; font-weight: 800 !important; letter-spacing: -.01em !important; line-height: 1.12 !important;
+  font-size: clamp(1.7rem, 3.2vw, 2.6rem) !important; color: var(--folder-ink, #F4F1EE) !important;
+  max-width: 22ch; margin-inline: auto !important; text-wrap: balance;
+}
+body.page-case header > .gf-tagline { max-width: 32ch !important; }
