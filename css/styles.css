@@ -3622,3 +3622,38 @@ body.page-case header > .gf-tagline {
   max-width: 22ch; margin-inline: auto !important; text-wrap: balance;
 }
 body.page-case header > .gf-tagline { max-width: 32ch !important; }
+
+/* PSA › Short-form content: three TikToks with their title, date and stats */
+.psa-reels { max-width: 56rem !important; gap: clamp(1rem, 2.5vw, 2rem) !important; }
+.psa-reel figcaption { display: grid; justify-items: center; gap: .3rem; margin-top: .9rem; }
+.psa-reel-title { color: var(--folder-ink, #fff) !important; font: 700 .95rem/1.25 var(--font); text-align: center; }
+.psa-reel-when { font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--folder-muted); }
+.psa-reel-stats { display: grid !important; grid-template-columns: repeat(4, auto); justify-content: center; gap: .2rem .9rem !important; margin: .35rem 0 0 !important; padding: 0; list-style: none; }
+.psa-reel-stats li { display: grid; justify-items: center; }
+.psa-reel-stats b { color: var(--folder-ink, #fff); font-size: .95rem; }
+.psa-reel-stats span { font-size: .62rem; text-transform: uppercase; letter-spacing: .08em; color: var(--folder-muted); }
+@media (max-width: 760px) { .psa-reel-stats { grid-template-columns: repeat(2, auto); } .psa-reel-title { font-size: .78rem; } }
+.psa-reel-stats li { min-width: 0 !important; padding: 0 !important; background: none !important; border-radius: 0 !important; }
+.psa-reel-stats span { font-size: .6rem !important; }
+/* phones: the TikToks stack one under another so their stats have room */
+@media (max-width: 600px) {
+  .psa-reels { grid-template-columns: minmax(0, 15rem) !important; justify-content: center; gap: 2rem !important; }
+  .psa-reel-stats { grid-template-columns: repeat(4, auto) !important; }
+  .psa-reel-title { font-size: .9rem; }
+}
+@media (max-width: 600px) { .psa-reel-stats { gap: .2rem 1.2rem !important; } }
+/* PSA: Instagram + TikTok buttons side by side; intro line under "Short-form content" */
+.page-case .gf-proto-links { display: flex; flex-wrap: wrap; justify-content: center; gap: .8rem; }
+.psa-reels-intro { max-width: 46rem; margin: 0 0 clamp(1.25rem, 2.5vw, 2rem) !important; }
+/* PSA Instagram / TikTok buttons: even space either side of the text */
+.page-case .psa-link { padding: .45rem 1.1rem !important; justify-content: center; gap: .45rem; }
+/* GraceFully hero phone: same clockwise tilt as the PSA one */
+@media (min-width: 761px) { .hero .case-phone.case-phone--ph:not(.psa-phone) { rotate: 16deg; } }
+/* Stratford "Overview" label: same big bold title style as the other section titles */
+body.page-case .sc-synopsis .sc-label {
+  display: block !important; font-family: var(--font) !important; font-weight: 800 !important; letter-spacing: -.01em !important;
+  line-height: 1.05 !important; font-size: clamp(1.7rem, 3.2vw, 2.6rem) !important; text-transform: none !important;
+  color: var(--folder-ink, #F4F1EE) !important; margin-bottom: .6em !important;
+}
+/* the "How might we…" problem questions: a little thinner */
+body.page-case :is(.sc-plot, .gf-problem-q) { font-weight: 400 !important; }
