@@ -3495,3 +3495,53 @@ body .folder .folder-tab, #about-me .folder-tab, #projects .folder-tab {
 .wk-card--video video { aspect-ratio: 16 / 9 !important; }
 /* 3D turntable card: much smaller */
 .wk-grid--3d { grid-template-columns: minmax(0, min(100%, 22rem)) !important; }
+/* Software: 8 apps again (Blender back) — two rows of four on wider screens */
+@media (min-width: 481px) { .sw-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; } }
+
+/* ===== Case studies: section titles and "case study" in the stitched script =====
+   drawn as a mask filled with the text colour, so they read on the dark grey / black / green pages too */
+.stitch-word {
+  --st: clamp(1.1px, calc(.08vw + .75px), 1.45px);
+  display: inline-block; vertical-align: bottom;
+  width: calc(var(--w) * var(--st)); height: calc(var(--h) * var(--st)); max-width: 100%;
+  background-color: currentColor;
+  -webkit-mask-size: 100% 100%; mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+}
+h2:has(> .stitch-word) { line-height: 0 !important; font-size: 0 !important; letter-spacing: 0 !important; }
+.h-name--stitch { line-height: 0 !important; }
+.stitch-word--case { --st: clamp(1.2px, calc(var(--t, 40px) * .028), 2px); }
+.stitch-word { --st: clamp(1px, calc(.06vw + .7px), 1.25px); }
+h2:has(> .stitch-word) { border: 0 !important; padding: 0 !important; background: none !important; box-shadow: none !important; border-radius: 0 !important; }
+h2:has(> .stitch-word)::before, h2:has(> .stitch-word)::after { content: none !important; }
+.stitch-word--case { --st: clamp(1.2px, calc(var(--t, 40px) * .028), 2px); color: #2E1A10; }
+/* case studies: the bouncing arrow sits at the bottom of the first screen, like every other page */
+.page-case .hero .nc-arrow.hero-scroll { position: absolute !important; top: auto !important; bottom: clamp(2.25rem, 8.5vh, 5rem) !important; height: clamp(2.8rem, 7vh, 4rem) !important; }
+.page-case .hero:has(.hero-scroll) { position: relative; }
+/* stitched words never run past the edge: they shrink to fit and keep their shape */
+.stitch-word { width: min(calc(var(--w) * var(--st)), 100%) !important; height: auto !important; aspect-ratio: var(--w) / var(--h); }
+/* phones: the case-study hero is taller than the screen, so the arrow would sit on the mockup — leave it off there */
+@media (max-width: 760px) { .page-case .hero .nc-arrow.hero-scroll { display: none !important; } }
+h2:has(> .stitch-word) { display: block !important; width: auto !important; max-width: 100% !important; justify-self: stretch !important; }
+/* "case study" on the case pages: bigger, on a whole-pixel stitch size so every stitch stays sharp */
+.stitch-word--case { --st: 3px !important; }
+@media (max-width: 1100px) { .stitch-word--case { --st: 2px !important; } }
+@media (max-width: 420px) { .stitch-word--case { --st: 1.5px !important; } }
+
+/* ===== no dotted / dashed outlines anywhere (headings, labels, chips, placeholders, the box around the mockups) ===== */
+.page-case .gf-sec h2, .page-case .sc-h,
+.page-case :is(.gf-meta, .sc-credits) dt,
+.page-case .gf-problem .gf-label, .page-case .sc-problem .sc-label,
+.am-skills .am-label, .am-lists h3,
+.sc-chips li, .cs-tag, .wk-card--soon, .sn-ph { border-style: none !important; border-width: 0 !important; }
+.page-case .gf-sec h2, .page-case .sc-h, .page-case :is(.gf-meta, .sc-credits) dt,
+.page-case .gf-problem .gf-label, .page-case .sc-problem .sc-label { padding-left: 0 !important; padding-right: 0 !important; }
+.hero .case-phone:not(.case-laptop) { outline: none !important; }
+.hero .case-laptop-hero::after { content: none !important; }
+
+/* PSA logo: the image has a solid white background — blend it away so only the logo shows on the page */
+.psa-wordmark img { mix-blend-mode: multiply; }
+/* PSA hero phone: leaning clockwise (top to the right), like the sketch */
+@media (min-width: 761px) { .hero .psa-phone { rotate: 24deg; margin-top: -36px !important; margin-left: -20px !important; } }
+/* every PSA logo: the file's white square background blends into whatever is behind it (cream disc, green page, grid) */
+img[src*="psa/psa-logo"] { mix-blend-mode: multiply; }
