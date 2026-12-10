@@ -3425,7 +3425,7 @@ body:has(.folder#intro) .folder .folder-body::before { content: none !important;
 .sw-bar-x svg { display: block; width: 100%; height: 100%; fill: currentColor; }
 .sw-bar-x svg { fill: none !important; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
 /* "that's me!" sits a little higher above the photo (photo and text stay put) */
-.am-top > .am-hello { translate: 0 -14px; }
+.am-top > .am-hello { translate: 0 -2px; }
 /* photo window: white title bar with brown text and ×, framed by the brown outline */
 .px-photo .sw-bar { background: #FFFFFF; color: #443025; box-shadow: inset 0 3px 0 #443025, inset 3px 0 0 #443025, inset -3px 0 0 #443025, inset 0 -2px 0 #443025; }
 .px-photo .sw-bar-x { color: #443025; }
@@ -3436,3 +3436,62 @@ body:has(.folder#intro) .folder .folder-body::before { content: none !important;
 .sw-grid { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; }
 @media (max-width: 900px) { .sw-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; } }
 @media (max-width: 480px) { .sw-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
+/* Workspace: "the Workspace." block centred on the page like Home and About (lines and buttons stay left-aligned inside it) */
+.hero .at-wrap:has(.stitch--workspace) { width: fit-content !important; margin-inline: 0 !important; align-items: flex-start !important; position: relative; left: 50%; translate: -50% 0; }
+.hero-copy:has(.stitch--workspace) { width: 100% !important; max-width: none !important; }
+
+/* Workspace: plain folders (no grid on them) */
+body:has(.folder#work) .folder .folder-body::before { content: none !important; }
+
+/* Workspace hero: skill tags after the jump links — same pill, beige fill, not clickable */
+.ws-jump .ws-skill {
+  min-width: 7.2em; padding: .32em 1em; text-align: center; line-height: 1;
+  border: 1px solid rgba(0, 0, 0, .55); border-radius: 999px;
+  color: #444; background: #F5EDE0; cursor: default;
+}
+body:not(.page-case) .hero .ws-jump .ws-skill { font-size: clamp(.56rem, calc(var(--t) * .12), .74rem) !important; }
+@media (max-width: 640px) { .ws-jump .ws-skill { min-width: 0; } }
+/* Workspace: the tag row wraps before it reaches the hanging tail of the "p" in "Workspace" (about 82 stitches in) */
+@media (min-width: 561px) {
+  body:not(.page-case) .hero .ws-jump { max-width: calc(min(calc(var(--t) * .068), calc((100vw - 2 * var(--gutter)) / 178)) * 80); }
+}
+
+/* tabs cover the folder's 3px top line completely (folders often start on a fractional pixel, which left a faint
+   hairline under the tab) — overlap 1px more, and add that 1px back inside so the tab keeps its size */
+body .folder .folder-tab, #about-me .folder-tab, #projects .folder-tab {
+  margin-bottom: -4px !important; padding-bottom: calc(.55rem + 1px) !important;
+}
+/* About: the flower branch top right sits right up near the page edge */
+.hero-art--tr.hero-art--ascii-flower-branch { right: clamp(0rem, 1vw, .75rem) !important; }
+/* About intro: text on the left, photo (with "that's me!" above it) on the right */
+@media (min-width: 761px) {
+  .am-top { grid-template-columns: minmax(0, 1fr) minmax(13rem, 19rem) !important; }
+  .am-top > .am-hello { grid-column: 2; grid-row: 1; }
+  .am-top > .am-photo { grid-column: 2; grid-row: 2; }
+  .am-top > .am-bio { grid-column: 1; grid-row: 2; }
+}
+/* Software: InDesign + Blender icons; 8 apps sit in two rows of four */
+.sw-id { background: #49021F; color: #FF3366; }
+.sw-blender { background: #fff; box-shadow: inset 0 0 0 2px rgba(68, 48, 37, .15); }
+.sw-blender svg { width: 64%; }
+.sw-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+@media (max-width: 480px) { .sw-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
+/* Software: 7 apps — one row on wide screens */
+@media (min-width: 901px) { .sw-grid { grid-template-columns: repeat(7, minmax(0, 1fr)) !important; } }
+@media (min-width: 481px) and (max-width: 900px) { .sw-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; } }
+/* "that's me!" back on the left, above the bio (photo stays on the right, level with the bio) */
+@media (min-width: 761px) {
+  .am-top > .am-hello { grid-column: 1; grid-row: 1; width: min(100%, 19rem); }
+}
+/* Workspace: every button under the title uses the same colours */
+.ws-jump .ws-skill { background: rgba(255, 255, 255, .7) !important; color: #444 !important; border-color: rgba(0, 0, 0, .55) !important; }
+
+/* Workspace › 3D: the turntable video as one larger card */
+.wk-grid--3d { grid-template-columns: minmax(0, min(100%, 30rem)) !important; }
+.wk-card--video { padding: 0; overflow: hidden; line-height: 0; cursor: default; }
+.wk-card--video video { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; background: #E3D7F5; }
+/* the turntable is 16:9, so its card is widescreen and a bit wider */
+.wk-grid--3d { grid-template-columns: minmax(0, min(100%, 42rem)) !important; }
+.wk-card--video video { aspect-ratio: 16 / 9 !important; }
+/* 3D turntable card: much smaller */
+.wk-grid--3d { grid-template-columns: minmax(0, min(100%, 22rem)) !important; }

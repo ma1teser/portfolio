@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300..900;1,300..900&amp;family=Playfair+Display:ital,wght@0,400..900;1,400..900&amp;display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="css/styles.css?v=20261255" />
+  <link rel="stylesheet" href="css/styles.css?v=20261264" />
 </head>
 <body class="page-workspace">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -56,6 +56,13 @@
   <main id="top">
     <!-- ============ HERO — built like the home and About titles ============ -->
     <section class="hero hero--about" aria-labelledby="wsTitle">
+      <!-- bouncing arrow: scrolls down to the work folders -->
+      <a class="nc-arrow hero-scroll" href="#work" aria-label="Scroll down to my work">
+        <svg viewBox="0 0 24 48" aria-hidden="true">
+          <path d="M12 3 V43" />
+          <path d="M4.5 35.5 L12 43 L19.5 35.5" />
+        </svg>
+      </a>
       <!-- your traced ASCII art, faint: top right and bottom left -->
       <pre class="hero-art hero-art--tr hero-art--ascii-a" aria-hidden="true">⠀⠀⠀⡎⢉
 ⠀⠀⠀⡁⣁⠆⡀⠀⠀⠀⠀⣄
@@ -115,7 +122,7 @@
               <span class="h-port" aria-hidden="true"><span class="pf pf-stitch"><img class="stitch stitch--workspace" src="assets/titles/workspace.svg?v=6" alt="" width="177" height="53" decoding="async" /></span></span>
             </h1>
             <div class="at-tags ws-sub">
-              <nav class="ws-jump" aria-label="Jump to a section"><a href="#work">Logos</a><a href="#posters">Posters</a><a href="#illustrations">Illustrations</a><a href="#social-media">Social media</a></nav>
+              <nav class="ws-jump" aria-label="Jump to a section"><a href="#work">Branding &amp; logos</a><a href="#posters">Posters</a><a href="#illustrations">Illustration</a><span class="ws-skill">Social media &amp; marketing</span></nav>
               <p class="ws-sub-text">an archive of my studies, projects, designs, artwork &amp; more.</p>
             </div>
           </div>
@@ -187,20 +194,9 @@
           </div></div></div>
         </article>
 
-        <!-- ===== Social media marketing ===== -->
-        <article class="folder folder--rose is-open is-settled" id="social-media" data-align="left">
-          <div class="folder-tab-row"><div class="folder-tab"><span class="tab-name tab-name--px"><span class="tab-num">03</span> / SOCIAL MEDIA</span></div></div>
-          <div class="folder-body"><div class="folder-reveal"><div class="folder-reveal-inner">
-            <ul class="wk-grid wk-grid--wide">
-              <li class="wk"><button class="wk-card" data-zoom="assets/work/social-pak-ind.jpg"><img data-zoom="assets/work/social-pak-ind.jpg" src="assets/work/social-pak-ind-md.jpg" alt="Pakistan vs. India promotional Instagram carousel" loading="lazy" decoding="async" /></button>
-                <p class="wk-cap"><b>Pakistan vs. India promotional posts</b><span>@uw.psa Instagram · Canva · 2025</span></p></li>
-            </ul>
-          </div></div></div>
-        </article>
-
         <!-- ===== Illustrations ===== -->
         <article class="folder folder--paper is-open is-settled" id="illustrations" data-align="left">
-          <div class="folder-tab-row"><div class="folder-tab"><span class="tab-name tab-name--px"><span class="tab-num">04</span> / ILLUSTRATIONS</span></div></div>
+          <div class="folder-tab-row"><div class="folder-tab"><span class="tab-name tab-name--px"><span class="tab-num">03</span> / ILLUSTRATIONS</span></div></div>
           <div class="folder-body"><div class="folder-reveal"><div class="folder-reveal-inner">
             <ul class="wk-grid wk-grid--illos">
               <li class="wk"><button class="wk-card" data-zoom="assets/work/illo-cake.jpg"><img src="assets/work/illo-cake.jpg" alt="Cake illustration study" loading="lazy" decoding="async" /></button>
@@ -211,6 +207,19 @@
                 <p class="wk-cap"><b>Lips illustration study</b><span>Procreate · 2024</span></p></li>
             </ul>
             <p class="ws-more">more work to come.</p>
+          </div></div></div>
+        </article>
+
+        <!-- ===== 3D ===== -->
+        <article class="folder folder--rose is-open is-settled" id="three-d" data-align="left">
+          <div class="folder-tab-row"><div class="folder-tab"><span class="tab-name tab-name--px"><span class="tab-num">04</span> / 3D MODELING</span></div></div>
+          <div class="folder-body"><div class="folder-reveal"><div class="folder-reveal-inner">
+            <ul class="wk-grid wk-grid--3d">
+              <li class="wk"><div class="wk-card wk-card--video">
+                  <video data-lazy-video data-src="assets/work/third-chapter-stand.mp4" poster="assets/work/third-chapter-stand.webp" muted loop playsinline preload="none" aria-label="Turntable of a 3D event stand for Third Chapter, with tables and folding chairs"></video>
+                </div>
+                <p class="wk-cap"><b>Third Chapter event stand</b><span>3D turntable</span></p></li>
+            </ul>
           </div></div></div>
         </article>
 
@@ -238,6 +247,6 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=20261255"></script>
+  <script src="js/main.js?v=20261264"></script>
 </body>
 </html>
