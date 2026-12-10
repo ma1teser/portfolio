@@ -160,20 +160,22 @@
   }
 
   /* 2b. Arrow on the paper: glide down so all three project folders are in view */
-  const arrow = document.querySelector(".nc-arrow");
-  const projects = arrow && document.querySelector(arrow.getAttribute("href")); // #projects on home, #intro on About
+  // home: the bouncing arrow at the bottom of the first screen takes priority over the hidden one
+  const arrow = document.querySelector(".hero-scroll") || document.querySelector(".nc-arrow");
+  const projects = arrow && document.querySelector(arrow.getAttribute("href")); // #about-me on home, #intro on About
   if (arrow && projects) {
     arrow.addEventListener("click", (e) => {
       e.preventDefault();
       const header = document.getElementById("siteHeader");
-      const offset = (header ? header.offsetHeight : 0) + 16;
+      // home arrow: the about folder's tab lands right under the header, so the folders fill the screen
+      const offset = (header ? header.offsetHeight : 0) + (arrow.classList.contains("hero-scroll") ? 0 : 16);
       const top = projects.getBoundingClientRect().top + scrollY - offset;
       window.scrollTo({ top, behavior: reduceMotion ? "auto" : "smooth" });
     });
   }
   // keep the arrow on screen when the page first loads: if it would sit below (or right at) the bottom
   // edge of the window, lift it so it ends a little above the bottom
-  if (arrow && arrow.closest(".hero")) {
+  if (arrow && arrow.closest(".hero") && !arrow.classList.contains("hero-scroll")) {
     const liftArrow = () => {
       arrow.style.translate = "";
       const bottom = arrow.getBoundingClientRect().bottom + window.scrollY;
@@ -303,6 +305,77 @@
     let tagTimer;
     window.addEventListener("resize", () => { clearTimeout(tagTimer); tagTimer = setTimeout(alignTags, 120); });
   }
+
+  /* 4a5. Home: the heart in the bottom-left ASCII swirl sits just under "Portfolio" (it stays at the left of the page).
+     The heart is the rows from about 10.75/30 down the art, starting at its first column. */
+  const heartArt = document.querySelector(".hero-art--heart");
+  const heartWord = document.querySelector(".stitch--portfolio");
+  if (heartArt && heartWord) {
+    // the title slides in when the page loads; measure it where it will END UP by jumping its entrance animations to
+    // their last frame for the measurement only (same frame, so nothing visibly changes), then putting them back
+    const titleAnims = () => document.getAnimations().filter((a) => a.effect && a.effect.target && a.effect.target.contains
+      && a.effect.target.contains(heartWord) && a.effect.getTiming().iterations !== Infinity);
+    const placeHeart = () => {
+      const hero = heartArt.offsetParent;
+      if (!hero || window.innerWidth <= 760) { heartArt.style.removeProperty("top"); heartArt.style.removeProperty("left"); return; }
+      const anims = titleAnims().map((a) => [a, a.currentTime]);
+      anims.forEach(([a]) => { a.currentTime = a.effect.getComputedTiming().endTime; });
+      const h = hero.getBoundingClientRect(), w = heartWord.getBoundingClientRect();
+      anims.forEach(([a, t]) => { a.currentTime = t; });
+      const artH = heartArt.getBoundingClientRect().height;
+      heartArt.style.setProperty("top", Math.round(w.bottom - h.top + 12 - artH * 10.75 / 30) + "px", "important");
+    };
+    // hidden until the fonts are in and it's in its final spot, then it appears in pixel clusters (never jumps)
+    const reveal = () => {
+      if (heartArt.classList.contains("is-placed")) return;
+      placeHeart();
+      showArt(heartArt);
+    };
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(reveal);
+    setTimeout(reveal, 1500); // backup if the font check never answers
+    let heartTimer;
+    window.addEventListener("resize", () => { clearTimeout(heartTimer); heartTimer = setTimeout(placeHeart, 120); });
+  }
+
+  /* 4a6. All hero ASCII art (every page): pixel-style entrance. Each piece is cut into small blocks that pop in batch
+     by batch, growing out from a few random starting points, so it builds up in clusters like pixels appearing. */
+  function pixelReveal(el, { block = 2, steps = 12, duration = 1100 } = {}) {
+      const lines = el.textContent.split("\n");
+      const blocks = new Map();
+      el.textContent = "";
+      lines.forEach((line, r) => {
+        [...line].forEach((ch, c) => {
+          if (ch === "⠀" || ch === " ") { el.append(ch); return; }
+          const key = Math.floor(r / block) + ":" + Math.floor(c / block);
+          const s = document.createElement("span");
+          s.className = "px-bit"; s.textContent = ch; el.append(s);
+          if (!blocks.has(key)) blocks.set(key, []);
+          blocks.get(key).push(s);
+        });
+        if (r < lines.length - 1) el.append("\n");
+      });
+      const keys = [...blocks.keys()];
+      const seeds = Array.from({ length: 6 }, () => keys[Math.floor(Math.random() * keys.length)].split(":").map(Number));
+      const order = keys.map((k) => {
+        const [r, c] = k.split(":").map(Number);
+        const d = Math.min(...seeds.map(([sr, sc]) => Math.hypot(sr - r, sc - c)));
+        return [k, d + Math.random() * 3];
+      }).sort((a, b) => a[1] - b[1]).map(([k]) => k);
+      const per = Math.ceil(order.length / steps);
+      for (let i = 0; i < steps; i++) {
+        setTimeout(() => order.slice(i * per, (i + 1) * per)
+          .forEach((k) => blocks.get(k).forEach((s) => s.classList.add("on"))), (duration / steps) * i);
+      }
+  }
+  // un-hide a piece of art and build it in (or just show it when the visitor prefers less motion)
+  function showArt(el) {
+    if (el.classList.contains("is-placed")) return;
+    el.classList.add("is-placed");
+    const calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!calm) pixelReveal(el);
+  }
+  // every other piece of hero art has a fixed spot, so it can start building straight away
+  document.querySelectorAll(".hero-art:not(.hero-art--heart)").forEach((el) => showArt(el));
 
   /* 4b1. Case study phones (GraceFully, PSA): sit a set distance after the title and tags, at any window size.
      The title's size depends on the window's width and height, so it's measured instead of guessed. */

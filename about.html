@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300..700&amp;family=Montserrat:ital,wght@0,300..900;1,300..900&amp;family=Playfair+Display:ital,wght@0,400..900;1,400..900&amp;family=Anton&amp;display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="css/styles.css?v=20261230" />
+  <link rel="stylesheet" href="css/styles.css?v=20261253" />
 </head>
 <body class="page-about">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -117,6 +117,64 @@
   <main id="top">
     <!-- ============ HERO (same look as the home page) ============ -->
     <section class="hero hero--about" aria-labelledby="aboutTitle">
+      <!-- bouncing arrow: scrolls down to the About folder -->
+      <a class="nc-arrow hero-scroll" href="#intro" aria-label="Scroll down to About me">
+        <svg viewBox="0 0 24 48" aria-hidden="true">
+          <path d="M12 3 V43" />
+          <path d="M4.5 35.5 L12 43 L19.5 35.5" />
+        </svg>
+      </a>
+      <!-- your traced ASCII art, faint: top right and bottom left -->
+      <pre class="hero-art hero-art--tr hero-art--ascii-flower-branch" aria-hidden="true">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣰⡀⡀⠀⡀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣰⢧⢳⣾⣂⣾⡁⣴
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣰⠓⣬⠾⠋⠉⡇⣷⣋⣤⡦
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢯⡞⠃⠀⠀⠀⡼⠊⣠⡏
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡀⡀⠀⠀⠀⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡇⣶⣄⣀⣀⡴⣡⡴⠃
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡀⠀⣽⠧⢴⡀⡇⡛⠀⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡀⡿⠻⠛⠋⠉⠁
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠾⡇⡇⠉⠀⠀⠹⣼⣽⡚⠉⠹⡄⠀⠀⠀⠀⠀⠀⠀⠀⡴⠛⠙⢳⡀⠀⣿⡇
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡘⢿⣆⠀⠀⠀⣿⠉⠀⠀⡀⣧⠀⡀⣤⠤⢤⣄⠀⡇⠉⠀⠀⠁⣧⡇⣿⠁
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡆⠾⠉⠙⠻⢗⠀⣦⣏⣤⠀⣠⠞⠀⠀⣞⠋⠀⠀⠁⠻⡼⡀⣄⡀⡀⡯⠟⠧⢤⡀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠃⢯⣀⠀⠀⠲⣷⡿⣿⠋⠉⠁⠀⠀⠀⠹⣄⠀⠀⣠⣤⠃⠧⣽⣨⣞⡁⠀⠀⠀⡇
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠁⠉⠉⠉⠁⠀⡇⣷⠀⠀⠀⠀⠀⠀⠁⣓⣦⣜⠉⣿⣶⠧⣟⣙⣀⣀⣠⠞⠁
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡇⣿⠀⠀⠀⠀⠀⠀⡞⠉⠀⠾⠞⡵⢜⣇⡀⠙⢦
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡀⡤⠤⠤⣄⠀⣼⣿⡠⠴⠶⠦⣄⠀⣷⣀⠀⡀⣠⡷⡀⠉⠁⠀⡇⠇
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣰⡋⠀⠀⠀⠁⢷⣿⠋⠀⠀⠀⠀⡇⡆⠀⠁⠉⣩⣿⠣⠙⠲⠤⠶⠋
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡇⠀⠀⠀⠀⠀⠀⢻⠀⠀⠀⠀⠀⠀⡇⣠⣴⣾⠟⠁
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢻⣄⠀⠀⠀⡄⣦⣌⡄⡄⣦⠀⠀⣾⠹⠋⠉
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⡀⡠⠤⠙⠢⢄⡀⠀⢳⡄⢃⡼⠉⣀⠜⠋⠉⠒⢦⡀
+⠀⠀⠀⠀⠀⠀⠀⠀⡄⡯⠀⠀⠀⠀⠀⣠⡉⠙⣹⣿⠶⣮⣁⡀⠀⠀⠀⠀⢻⡀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠳⣄⠀⠀⠀⠃⠛⠓⣛⠇⡇⡷⡀⠻⠟⠀⠀⠀⠀⡇⣧
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠁⣹⠒⠶⢶⠒⠉⠀⠀⠁⠉⢫⠳⢄⣀⣀⣀⡤⠟
+⠀⠀⠀⠀⠀⠀⠀⡀⣀⣤⡾⠋⠀⠀⡆⠀⠀⠀⠀⠀⠀⡇⣇⠀⠁⠉⠁
+⠀⠀⠀⠀⣠⣴⣾⠿⠛⠁⠀⠀⠀⠀⠁⠳⣄⣀⣀⣀⡤⠞
+⠀⠀⣴⣿⡿⠉
+⠀⣾⡟⠁
+⡇⡿
+⠁⢧⡃
+⠀⠁</pre>
+      <pre class="hero-art hero-art--bl hero-art--ascii-a" aria-hidden="true">⠀⠀⠀⡎⢉
+⠀⠀⠀⡁⣁⠆⡀⠀⠀⠀⠀⣄
+⠀⠀⠀⢳⢹⠁⠀⠱⡀⠀⠀⡁⠆
+⠀⠀⠀⠄⢾⣆⠀⠞⠁⠀⣠⠮⡤⡀
+⠀⠀⠀⠀⠂⠹⢦⡀⠀⠆⠁⡀⡆⡁
+⠀⠀⠀⢔⠞⠛⠶⣟⣦⣀⠀⠀⠛
+⠀⠀⠀⠌⣤⡴⠀⠀⠀⠉⠳⡰⡡⠄
+⠀⠀⠀⠀⠀⠀⠀⠀⡀⣀⡀⠹⡄
+⠀⠀⠀⠀⠀⠀⠀⠀⡇⢄⠙⡀⢷⢁
+⠀⠀⠀⠀⣀⣄⡀⠀⠑⠀⠀⠊⣸⡆
+⠀⠀⠀⡔⠁⠄⠗⠀⠀⠀⠀⠀⡭⠄
+⠀⠀⠀⢣⠀⠀⠲⣄⣀⣀⢤⡾⠁
+⠀⠀⠀⠀⠑⠢⠀⠀⡄⣴⣟⠍
+⠂⠄⠄⠤⡂⡢⣀⡼⡾⠋
+⠀⠀⡀⠔⣡⣞⠏
+⠀⠔⢡⠞⠁⡎⠀⠔⠒⡄
+⡎⡆⠃⠀⠀⡗⠄⠁⣀⠆
+⠀⠁⡀⠃⠀⠣⡀⠀⠀⠀⠀⣥⠀⠱
+⠀⠀⡂⢧⡀⠂⢌⣀⠀⠀⡀⡠⡄⡀
+⠀⠀⠂⠀⠁⠀⠀⡂⠩⣏⣋⡸⠗⠊
+⠀⠀⠀⠀⠀⠁⠉⡆⢡
+⠀⠀⠀⠀⠑⠤⠔⠁⣸
+⠀⠀⠀⠀⠀⠀⠀⠀⠥⠃</pre>
       <div class="hero-inner">
         <div class="hero-copy">
           <!-- "who's / Maleeha?" with a big script M, and little tags under the name -->
@@ -164,7 +222,7 @@
         <!-- ===== Intro ===== -->
         <article class="folder folder--paper folder--static is-open is-settled" id="intro" data-align="left">
           <div class="folder-tab-row">
-            <div class="folder-tab"><span class="tab-name tab-name--stitch"><img class="stitch-label" src="assets/titles/about-section.svg" alt="about" width="79" height="27" decoding="async" /></span></div>
+            <div class="folder-tab"><span class="tab-name tab-name--px"><span class="tab-num">01</span> / ABOUT</span></div>
           </div>
           <div class="folder-body">
             <div class="folder-reveal"><div class="folder-reveal-inner">
@@ -172,13 +230,13 @@
               <div class="am">
                 <div class="am-top">
                   <div class="am-photo">
-                    <svg class="am-pclip am-pclip--back" style="--wire: url(#g-wire-tea)" aria-hidden="true"><use href="#i-pclip" /></svg><svg class="am-pclip" style="--wire: url(#g-wire-tea)" aria-hidden="true"><use href="#i-pclip-front" /></svg>
+                    
                     
                     <!-- photo of me -->
-                    <img data-zoom="assets/about/me.jpg" class="am-me" src="assets/about/me-md.jpg" alt="Maleeha taking a mirror selfie with a small black digital camera" width="1400" height="1050" decoding="async" loading="lazy" />
+                    <img class="am-me no-zoom" src="assets/about/me-md.jpg" alt="Maleeha taking a mirror selfie with a small black digital camera" width="1400" height="1050" decoding="async" loading="lazy" />
                   </div>
                   <div class="am-bio">
-                    <p class="am-hello">Hi! I’m Maleeha.</p>
+                    <p class="am-hello am-hello--stitch"><img class="stitch-hello" src="assets/titles/thats-me.svg" alt="That’s me!" width="129" height="27" decoding="async" /></p>
                     <p>I’m a Global Business and Digital Arts student at the University of Waterloo, designing for user experience, brands and social media.</p>
                     <p>Growing up, art was my way of putting my imagination onto paper. That curiosity turned into a love for design, and today I bring the same creativity to every project, looking for the balance between what looks good and what works.</p>
                     <p>I enjoy turning ideas into visuals that are easy to understand and fun to look at: interfaces, campaigns, graphics and short-form video.</p>
@@ -190,36 +248,45 @@
                 </div>
 
                 <div class="am-skills">
-                  <h3 class="am-label">Key skills</h3>
-                  <!-- the same three groups as the skills on my resume -->
+                  <h3 class="am-label am-label--stitch"><img class="stitch-head" src="assets/titles/key-skills.svg" alt="Key skills" width="138" height="41" decoding="async" /></h3>
+                  <!-- the same groups as the skills on my resume, plus soft skills -->
                   <div class="am-skill"><h4>Marketing</h4><ul><li>Social media strategy</li><li>Content creation</li><li>Campaign planning</li><li>Audience engagement</li><li>Analytics</li></ul></div>
                   <div class="am-skill"><h4>Design &amp; creative</h4><ul><li>Adobe Creative Suite (Photoshop, Illustrator, Premiere Pro)</li><li>Figma</li><li>Canva</li></ul></div>
                   <div class="am-skill"><h4>Technical</h4><ul><li>HTML/CSS</li><li>Visual Studio Code</li><li>Microsoft Office</li><li>Learning management systems (LMS)</li></ul></div>
+                  <div class="am-skill"><h4>Soft skills</h4><ul><li>Communication</li><li>Attention to detail</li><li>Teamwork</li><li>Time management</li><li>Creativity</li><li>Adaptability</li></ul></div>
                 </div>
+              </div>
+            </div></div>
+          </div>
+        </article>
 
-                <div class="am-lists">
-                  <div>
-                    <h3>Soft skills</h3>
-                    <ul><li>Communication</li><li>Attention to detail</li><li>Teamwork</li><li>Time management</li><li>Creativity</li><li>Adaptability</li></ul>
-                  </div>
-                  <div>
-                    <h3>Software</h3>
-                    <!-- a woven basket of the apps I use; hover an icon to lift it out -->
-                    <div class="basket"><div class="bk-fit">
-                      <img class="bk-img" src="assets/basket.png" alt="" aria-hidden="true" decoding="async" loading="lazy" />
-                      <ul class="bk-apps" aria-label="Software I use">
-                        <li class="bk-app bk-ps" style="--x:30%;--y:33%;--r:-6deg" tabindex="0"><span>Ps</span><em>Photoshop</em></li>
-                        <li class="bk-app bk-ai" style="--x:50%;--y:32%;--r:3deg" tabindex="0"><span>Ai</span><em>Illustrator</em></li>
-                        <li class="bk-app bk-pr" style="--x:70%;--y:34%;--r:-4deg" tabindex="0"><span>Pr</span><em>Premiere Pro</em></li>
-                        <li class="bk-app bk-figma" style="--x:30%;--y:68%;--r:5deg" tabindex="0">
-                          <svg viewBox="0 0 38 57" aria-hidden="true"><path d="M19 28.5a9.5 9.5 0 1 1 19 0 9.5 9.5 0 0 1-19 0z" fill="#1ABCFE" /><path d="M0 47.5A9.5 9.5 0 0 1 9.5 38H19v9.5a9.5 9.5 0 1 1-19 0z" fill="#0ACF83" /><path d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19H19z" fill="#FF7262" /><path d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5z" fill="#F24E1E" /><path d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5z" fill="#A259FF" /></svg><em>Figma</em></li>
-                        <li class="bk-app bk-canva" style="--x:50%;--y:69%;--r:-3deg" tabindex="0"><img src="assets/canva-logo.png" alt="" decoding="async" loading="lazy" /><em>Canva</em></li>
-                        <li class="bk-app bk-vs" style="--x:70%;--y:67%;--r:6deg" tabindex="0">
-                          <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M73 6 L36 41 L16 25 L6 30 V70 L16 75 L36 59 L73 94 L94 85 V15 Z" fill="#0078D4" /><path d="M73 29 L46 50 L73 71 Z" fill="#fff" /><path d="M16 38 L29 50 L16 62 Z" fill="#fff" /></svg><em>VS Code</em></li>
-                      </ul></div>
-                    </div>
-                  </div>
+        <!-- ===== Software: the apps I use, laid out like icons in a little pixel desktop window ===== -->
+        <article class="folder folder--kraft folder--static is-open is-settled" id="software" data-align="left">
+          <div class="folder-tab-row">
+            <div class="folder-tab"><span class="tab-name tab-name--px"><span class="tab-num">02</span> / SOFTWARE</span></div>
+          </div>
+          <div class="folder-body">
+            <div class="folder-reveal"><div class="folder-reveal-inner">
+              <div class="sw-wrap">
+                <div class="sw-copy">
+                  <h3 class="sw-title"><img class="stitch-head" src="assets/titles/software.svg" alt="Software" width="121" height="37" decoding="async" /></h3>
+                  <p class="sw-note">The tools I design, edit and build with.</p>
                 </div>
+                <!-- a little pixel desktop window with my apps laid out like desktop icons -->
+                <div class="sw-shadow"><div class="sw-window" role="group" aria-label="Software I use">
+                  <div class="sw-bar" aria-hidden="true">
+                    <span class="sw-bar-title">my_apps</span>
+                    <span class="sw-bar-btns"><i></i><i></i><i></i></span>
+                  </div>
+                  <ul class="sw-grid">
+                    <li class="sw-app"><span class="sw-ico sw-ps">Ps</span><b>Photoshop</b><small>photo editing</small></li>
+                    <li class="sw-app"><span class="sw-ico sw-ai">Ai</span><b>Illustrator</b><small>vector graphics</small></li>
+                    <li class="sw-app"><span class="sw-ico sw-pr">Pr</span><b>Premiere Pro</b><small>video editing</small></li>
+                    <li class="sw-app"><span class="sw-ico sw-figma"><svg viewBox="0 0 38 57" aria-hidden="true"><path d="M19 28.5a9.5 9.5 0 1 1 19 0 9.5 9.5 0 0 1-19 0z" fill="#1ABCFE" /><path d="M0 47.5A9.5 9.5 0 0 1 9.5 38H19v9.5a9.5 9.5 0 1 1-19 0z" fill="#0ACF83" /><path d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19H19z" fill="#FF7262" /><path d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5z" fill="#F24E1E" /><path d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5z" fill="#A259FF" /></svg></span><b>Figma</b><small>UI design</small></li>
+                    <li class="sw-app"><span class="sw-ico sw-canva"><img src="assets/canva-logo.png" alt="" decoding="async" loading="lazy" /></span><b>Canva</b><small>graphics</small></li>
+                    <li class="sw-app"><span class="sw-ico sw-vs"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M73 6 L36 41 L16 25 L6 30 V70 L16 75 L36 59 L73 94 L94 85 V15 Z" fill="#0078D4" /><path d="M73 29 L46 50 L73 71 Z" fill="#fff" /><path d="M16 38 L29 50 L16 62 Z" fill="#fff" /></svg></span><b>VS Code</b><small>code editor</small></li>
+                  </ul>
+                </div></div>
               </div>
             </div></div>
           </div>
@@ -228,7 +295,7 @@
         <!-- ===== Education ===== -->
         <article class="folder folder--rose folder--static is-open is-settled" data-align="left">
           <div class="folder-tab-row">
-            <div class="folder-tab"><span class="tab-name">Education</span></div>
+            <div class="folder-tab"><span class="tab-name tab-name--px"><span class="tab-num">03</span> / EDUCATION</span></div>
           </div>
           <div class="folder-body">
             <div class="folder-reveal"><div class="folder-reveal-inner">
@@ -265,6 +332,6 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=20261230"></script>
+  <script src="js/main.js?v=20261253"></script>
 </body>
 </html>
