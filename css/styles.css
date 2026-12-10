@@ -3429,3 +3429,10 @@ body:has(.folder#intro) .folder .folder-body::before { content: none !important;
 /* photo window: white title bar with brown text and ×, framed by the brown outline */
 .px-photo .sw-bar { background: #FFFFFF; color: #443025; box-shadow: inset 0 3px 0 #443025, inset 3px 0 0 #443025, inset -3px 0 0 #443025, inset 0 -2px 0 #443025; }
 .px-photo .sw-bar-x { color: #443025; }
+/* "skills" has no descender, so its height is scaled to give the same stitch size as the "software" title (26 vs 37 rows) */
+.stitch-head--skills { height: calc(clamp(2.4rem, 3.6vw, 3rem) * 26 / 37); }
+/* Software folder: just the window, full content width, all six apps in one row */
+.sw-wrap { grid-template-columns: 1fr !important; padding: 0 !important; }
+.sw-grid { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; }
+@media (max-width: 900px) { .sw-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; } }
+@media (max-width: 480px) { .sw-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
