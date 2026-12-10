@@ -367,12 +367,17 @@
           .forEach((k) => blocks.get(k).forEach((s) => s.classList.add("on"))), (duration / steps) * i);
       }
   }
+  // the hero arrow waits until every piece of art has finished building in (body.art-done shows it)
+  let artLeft = document.querySelectorAll(".hero-art").length;
+  const artFinished = () => { if (--artLeft <= 0) document.body.classList.add("art-done"); };
+  if (!artLeft) document.body.classList.add("art-done");
+  setTimeout(() => document.body.classList.add("art-done"), 5000); // backup: never leave the arrow hidden
   // un-hide a piece of art and build it in (or just show it when the visitor prefers less motion)
   function showArt(el) {
     if (el.classList.contains("is-placed")) return;
     el.classList.add("is-placed");
     const calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!calm) pixelReveal(el);
+    if (!calm) { pixelReveal(el); setTimeout(artFinished, 1900); } else artFinished();
   }
   // every other piece of hero art has a fixed spot, so it can start building straight away
   document.querySelectorAll(".hero-art:not(.hero-art--heart)").forEach((el) => showArt(el));

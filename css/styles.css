@@ -315,7 +315,7 @@ button { font: inherit; color: inherit; }
 @keyframes load-fade  { from { opacity: 0; scale: .92; } }                             /* flower blooms in */
 .site-header            { animation: load-drop .9s var(--ease-glide) backwards; }
 .hero .h-name           { animation: load-rise 1.1s var(--ease-glide) backwards .15s; }
-.hero .h-port           { animation: load-rise 1.2s var(--ease-glide) backwards .3s; }
+.hero .h-port           { animation: load-rise 1.1s var(--ease-glide) backwards .15s; } /* same timing as the line above, so both lines of the title come in together */
 .hero .at-tags          { animation: load-rise 1s var(--ease-glide) backwards .5s; }
 .hero .hero-aside       { animation: load-fade 2.2s var(--ease-glide) backwards .35s; }
 @media (prefers-reduced-motion: reduce) {
@@ -3657,3 +3657,6 @@ body.page-case .sc-synopsis .sc-label {
 }
 /* the "How might we…" problem questions: a little thinner */
 body.page-case :is(.sc-plot, .gf-problem-q) { font-weight: 400 !important; }
+/* hero arrow: hidden until all the pixel art has built in (main.js adds body.art-done), then fades in */
+.hero .nc-arrow.hero-scroll { transition: opacity .6s ease, color .2s ease; }
+body:not(.art-done) .hero .nc-arrow.hero-scroll { opacity: 0 !important; pointer-events: none; }
