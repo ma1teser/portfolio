@@ -621,3 +621,38 @@
   nav.addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
   document.addEventListener("click", (e) => { if (!e.target.closest(".header-inner")) setMenu(false); });
 })();
+
+/* Smooth scrolling: mouse-wheel scrolling glides and eases to a stop instead of jumping notch by notch.
+   Mouse/trackpad only (touch screens already scroll smoothly), and off when "reduce motion" is set.
+   Ctrl+wheel (zoom), sideways scrolls and scrolls inside scrollable boxes are left alone. */
+(() => {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (window.matchMedia("(pointer: coarse)").matches) return;
+  const root = document.documentElement;
+  let target = scrollY, current = scrollY, raf = 0;
+  const maxY = () => root.scrollHeight - innerHeight;
+  const insideScroller = (el) => {
+    for (; el && el !== document.body && el !== root; el = el.parentElement) {
+      const s = getComputedStyle(el);
+      if (/(auto|scroll)/.test(s.overflowY) && el.scrollHeight > el.clientHeight) return true;
+    }
+    return false;
+  };
+  const step = () => {
+    current += (target - current) * 0.12;
+    if (Math.abs(target - current) < 0.5) current = target;
+    window.scrollTo({ top: current, behavior: "instant" });
+    raf = current === target ? 0 : requestAnimationFrame(step);
+  };
+  window.addEventListener("wheel", (e) => {
+    if (e.ctrlKey || e.defaultPrevented || Math.abs(e.deltaX) > Math.abs(e.deltaY) || insideScroller(e.target)) return;
+    e.preventDefault();
+    if (!raf) target = current = scrollY;   // pick up from wherever the page is now
+    const px = e.deltaMode === 1 ? e.deltaY * 40 : e.deltaMode === 2 ? e.deltaY * innerHeight : e.deltaY;
+    target = Math.max(0, Math.min(maxY(), target + px));
+    if (!raf) raf = requestAnimationFrame(step);
+  }, { passive: false });
+  // keyboard, scrollbar dragging or link jumps take over: stop gliding and follow them
+  window.addEventListener("scroll", () => { if (!raf) target = current = scrollY; }, { passive: true });
+  ["mousedown", "keydown"].forEach((t) => window.addEventListener(t, () => { if (raf) { cancelAnimationFrame(raf); raf = 0; } }, { passive: true }));
+})();
