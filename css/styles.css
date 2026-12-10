@@ -3395,3 +3395,37 @@ body:has(.folder#intro) .folder .folder-body::before { content: none !important;
 }
 /* Software: title and note sit at the top, level with the window's title bar */
 .sw-copy { align-self: start; }
+
+/* ===== About photo: a pixel window ("me.jpg") instead of a polaroid, matching the Software window ===== */
+.am-photo { padding: 0 !important; background: none !important; box-shadow: none !important; border-radius: 0 !important; rotate: 0deg !important; }
+.am-photo:hover { rotate: 0deg !important; }
+.px-photo { padding: 0 3px 3px; }
+.px-photo img.am-me { display: block; width: 100%; aspect-ratio: 1 / 1.05; height: auto; object-fit: cover; object-position: 45% 30%; }
+.am-photo .sw-shadow { transition: transform .3s cubic-bezier(.3, 1.5, .5, 1); }
+.am-photo:hover .sw-shadow { transform: translate(-2px, -2px); }
+
+/* About intro: big stitched "that's me!" sits above the photo (photo-width); the bio lines up with the top of the photo window */
+.am-top { grid-template-columns: minmax(13rem, 19rem) minmax(0, 1fr) !important; align-items: start !important; row-gap: clamp(.8rem, 1.6vw, 1.2rem) !important; }
+.am-top > .am-hello { grid-column: 1; grid-row: 1; margin: 0 !important; }
+.am-top > .am-hello .stitch-hello { width: 100%; height: auto; }
+.am-top > .am-photo { grid-column: 1; grid-row: 2; }
+.am-top > .am-bio { grid-column: 2; grid-row: 2; align-self: start; }
+.am-bio > p:first-child { margin-top: 0; }
+@media (max-width: 760px) {
+  .am-top > .am-hello, .am-top > .am-photo, .am-top > .am-bio { grid-column: 1; grid-row: auto; }
+  .am-top > .am-hello { width: min(17rem, 80%); }
+}
+
+/* About folder: trim the empty space (top, between the intro and skills, and below the skills) */
+#intro .folder-body { padding-top: clamp(1.5rem, 3vw, 2.25rem) !important; padding-bottom: calc(4.5rem + clamp(1.25rem, 2.5vw, 2rem)) !important; }
+#intro .am { padding-top: 0 !important; padding-bottom: 0 !important; }
+#intro .am-skills { margin-top: clamp(1.75rem, 3vw, 2.5rem) !important; padding-top: clamp(1.5rem, 2.5vw, 2rem) !important; min-height: 0 !important; }
+/* window title bars: just a small pixel × in the corner */
+.sw-bar-x { display: block; width: 10px; height: 10px; color: #F5EDE0; }
+.sw-bar-x svg { display: block; width: 100%; height: 100%; fill: currentColor; }
+.sw-bar-x svg { fill: none !important; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+/* "that's me!" sits a little higher above the photo (photo and text stay put) */
+.am-top > .am-hello { translate: 0 -14px; }
+/* photo window: white title bar with brown text and ×, framed by the brown outline */
+.px-photo .sw-bar { background: #FFFFFF; color: #443025; box-shadow: inset 0 3px 0 #443025, inset 3px 0 0 #443025, inset -3px 0 0 #443025, inset 0 -2px 0 #443025; }
+.px-photo .sw-bar-x { color: #443025; }

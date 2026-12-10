@@ -339,7 +339,7 @@
 
   /* 4a6. All hero ASCII art (every page): pixel-style entrance. Each piece is cut into small blocks that pop in batch
      by batch, growing out from a few random starting points, so it builds up in clusters like pixels appearing. */
-  function pixelReveal(el, { block = 2, steps = 12, duration = 1100 } = {}) {
+  function pixelReveal(el, { block = 2, steps = 16, duration = 1900 } = {}) {
       const lines = el.textContent.split("\n");
       const blocks = new Map();
       el.textContent = "";
