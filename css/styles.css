@@ -3660,3 +3660,15 @@ body.page-case :is(.sc-plot, .gf-problem-q) { font-weight: 400 !important; }
 /* hero arrow: hidden until all the pixel art has built in (main.js adds body.art-done), then fades in */
 .hero .nc-arrow.hero-scroll { transition: opacity .6s ease, color .2s ease; }
 body:not(.art-done) .hero .nc-arrow.hero-scroll { opacity: 0 !important; pointer-events: none; }
+/* Home "About me" folder: no empty band above the text or below the button */
+#about-me .folder-content--about { padding: 0 !important; min-height: 0 !important; }
+#about-me .folder-body { padding-top: clamp(1.75rem, 3vw, 2.5rem) !important; padding-bottom: calc(clamp(1.75rem, 3vw, 2.5rem) + 72px) !important; }
+#about-me .about-text { max-width: 46rem !important; }
+
+/* Home "Selected work": each case study sits in its own pixel window like "my_apps" on the About page */
+#projects .work-list { gap: clamp(1.75rem, 3.5vw, 2.75rem); }
+#projects .work-list > li + li { border-top: 0 !important; }
+#projects .wk-win .work-row {
+  padding: clamp(1.2rem, 2.6vw, 2rem) !important;
+  background-image: radial-gradient(rgba(68, 48, 37, .12) 1px, transparent 1.2px); background-size: 12px 12px; /* dotted desktop */
+}
