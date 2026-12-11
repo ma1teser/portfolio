@@ -190,8 +190,8 @@
   }
 
   /* 3. Folders — all open by default; tabs open/close each one -------- */
-  // (.folder--static folders, like "About me", always stay open)
-  document.querySelectorAll(".folder:not(.folder--static)").forEach((folder) => {
+  // every folder, on every page, opens and closes from its tab
+  document.querySelectorAll(".folder").forEach((folder) => {
     const tab = folder.querySelector(".folder-tab");
     const reveal = folder.querySelector(".folder-reveal");
 

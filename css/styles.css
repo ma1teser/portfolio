@@ -506,7 +506,7 @@ button { font: inherit; color: inherit; }
 .folder--milk  { --folder: #D9BFAE; --folder-muted: #6E5446; }
 
 /* always-open folder (no toggle) */
-.folder--static .folder-tab { cursor: default; }
+.folder-tab { cursor: pointer; }
 .folder-content--about { grid-template-columns: minmax(0, 1.4fr) minmax(0, .6fr); }
 .workspace:not(.about-page) .folder-content--about { grid-template-columns: 1fr; } /* home: text only */
 .about-text { margin: 0 0 1.5rem; max-width: 36rem; font-size: .95rem; line-height: 1.75; }
